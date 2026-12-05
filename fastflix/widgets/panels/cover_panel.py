@@ -23,6 +23,7 @@ class CoverPanel(QtWidgets.QWidget):
         self.app = app
         self.main = parent.main
         self.attachments = Box()
+        self._auto_select_extracted_covers = True
 
         layout = QtWidgets.QGridLayout()
 
@@ -317,6 +318,7 @@ class CoverPanel(QtWidgets.QWidget):
         self.cover_land_passthrough_checkbox.setDisabled(True)
         self.small_cover_land_passthrough_checkbox.setDisabled(True)
         self.attachments = Box()
+        self._auto_select_extracted_covers = True
 
         self.poster.setPixmap(QtGui.QPixmap())
         self.landscape.setPixmap(QtGui.QPixmap())
@@ -381,7 +383,9 @@ class CoverPanel(QtWidgets.QWidget):
 
         if "cover" in self.attachments:
             file_path = work_path / self.attachments.cover.name
-            if file_path.exists():
+            if file_path.exists() and (
+                self._auto_select_extracted_covers or self.cover_passthrough_checkbox.isChecked()
+            ):
                 if not self.cover_passthrough_checkbox.isChecked():
                     self.cover_passthrough_checkbox.setChecked(True)
                     self.cover_path.setDisabled(True)
@@ -391,7 +395,9 @@ class CoverPanel(QtWidgets.QWidget):
 
         if "cover_land" in self.attachments:
             file_path = work_path / self.attachments.cover_land.name
-            if file_path.exists():
+            if file_path.exists() and (
+                self._auto_select_extracted_covers or self.cover_land_passthrough_checkbox.isChecked()
+            ):
                 if not self.cover_land_passthrough_checkbox.isChecked():
                     self.cover_land_passthrough_checkbox.setChecked(True)
                     self.cover_land_path.setDisabled(True)
@@ -399,13 +405,13 @@ class CoverPanel(QtWidgets.QWidget):
                     self.landscape_button.setDisabled(True)
                 self.update_landscape_cover(str(file_path))
 
-        if "small_cover" in self.attachments:
+        if self._auto_select_extracted_covers and "small_cover" in self.attachments:
             file_path = work_path / self.attachments.small_cover.name
             if file_path.exists():
                 if not self.small_cover_passthrough_checkbox.isChecked():
                     self.small_cover_passthrough_checkbox.setChecked(True)
 
-        if "small_cover_land" in self.attachments:
+        if self._auto_select_extracted_covers and "small_cover_land" in self.attachments:
             file_path = work_path / self.attachments.small_cover_land.name
             if file_path.exists():
                 if not self.small_cover_land_passthrough_checkbox.isChecked():
@@ -413,6 +419,8 @@ class CoverPanel(QtWidgets.QWidget):
 
     def reload_from_queue(self, streams, attachment_tracks):
         self.new_source(streams.attachment)
+        # Extraction can refresh previews but must not overwrite saved queue choices.
+        self._auto_select_extracted_covers = False
         self.cover_passthrough_checkbox.setChecked(False)
         self.cover_land_passthrough_checkbox.setChecked(False)
         self.small_cover_land_passthrough_checkbox.setChecked(False)

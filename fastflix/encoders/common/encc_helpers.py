@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import logging
+from pathlib import Path
 from fractions import Fraction
 from typing import List, Optional
 
@@ -292,6 +293,27 @@ def build_audio(audio_tracks: list[AudioTrack], audio_streams) -> List[str]:
     return result
 
 
+def external_subtitle_source(track: SubtitleTrack) -> str:
+    """
+    The --sub-source value for an external subtitle file: "<file>[:<track params>]" (#785).
+
+    Track params (disposition, metadata) follow the first ":" after the file name and are separated by ";", per the
+    Rigaya NVEncC/QSVEncC/VCEEncC options documentation, e.g. "sub.srt:disposition=default,forced;metadata=language=jpn".
+    The path is made native so Windows paths use backslashes.
+    """
+    params = []
+    dispositions = [disposition for disposition, is_set in track.dispositions.items() if is_set]
+    if dispositions:
+        params.append(f"disposition={','.join(dispositions)}")
+    if track.language:
+        params.append(f"metadata=language={track.language}")
+    # ";" separates track params, a title containing it cannot be passed
+    if track.title and ";" not in track.title:
+        params.append(f"metadata=title={track.title}")
+    source = str(Path(track.file_path))
+    return f"{source}:{';'.join(params)}" if params else source
+
+
 def build_subtitle(
     subtitle_tracks: list[SubtitleTrack], subtitle_streams, video_height: int, remove_metadata: bool = False
 ) -> List[str]:
@@ -334,7 +356,7 @@ def build_subtitle(
             ext_scale = ",scale=2.0" if video_height > 1800 else ""
             command_list.extend(["--vpp-subburn", f"filename={track.file_path}{ext_scale}"])
         else:
-            command_list.extend(["--sub-source", track.file_path])
+            command_list.extend(["--sub-source", external_subtitle_source(track)])
 
     if not command_list and not copies:
         return []

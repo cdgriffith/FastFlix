@@ -256,6 +256,8 @@ class EncodingQueue(FlixList):
         self.encode_paused = False
         self.encoding = False
         self.after_done_action = None
+        # Set while a directory batch is being added, the queue is then saved once at the end (#782)
+        self.defer_save = False
         top_layout = QtWidgets.QHBoxLayout()
 
         top_layout.addWidget(QtWidgets.QLabel(t("Queue")))
@@ -450,6 +452,12 @@ class EncodingQueue(FlixList):
                 self.tracks[-1].widgets.down_button.setDisabled(True)
 
         self.load_queue_button.setDisabled(encoding)
+        self.save()
+
+    def save(self):
+        """Save the queue in the background, unless a batch load is holding saves until it is done (#782)."""
+        if self.defer_save:
+            return
         save_queue_async(self.app.fastflix.conversion_list, self.app.fastflix.queue_path, self.app.fastflix.config)
 
     def new_source(self):
@@ -601,6 +609,7 @@ class EncodingQueue(FlixList):
                     video=current_video,
                     encoder_settings=current_video.video_settings.video_encoder_settings,
                     video_settings=current_video.video_settings,
+                    profile_name=self.app.fastflix.config.selected_profile,
                 )
                 directory = str(current_video.video_settings.output_path.parent)
                 extension = current_video.video_settings.output_path.suffix
