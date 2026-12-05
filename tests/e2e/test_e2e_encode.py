@@ -33,7 +33,7 @@ from tests.e2e.conftest import (
     verify_lossless_quality,
     verify_output,
 )
-from fastflix.models.encode import NVEncCSettings, x264Settings
+from fastflix.models.encode import NVEncCSettings, x264Settings, x265Settings
 
 pytestmark = [pytest.mark.e2e]
 
@@ -124,6 +124,57 @@ def test_encode_with_attachments(encoder_id, settings, output_ext, expected_code
         if s["codec_type"] == "video" and s.get("disposition", {}).get("attached_pic", 0) == 1
     ]
     assert len(covers) >= 1, f"Cover image missing. Streams: {[s['codec_type'] for s in data['streams']]}"
+
+
+# ===========================================================================
+# Test 2b: Cover art in MP4 output (#789) — MP4 cannot hold -attach streams
+# ===========================================================================
+@pytest.mark.parametrize(
+    "encoder_id,settings,expected_codec,start_time",
+    [
+        pytest.param("avc_x264", x264Settings(preset="ultrafast", bitrate="300k"), "h264", 0, id="x264-2pass"),
+        pytest.param("avc_x264", x264Settings(preset="ultrafast", bitrate="300k"), "h264", 1, id="x264-2pass-trim"),
+        pytest.param("hevc_x265", x265Settings(preset="ultrafast", crf=28), "hevc", 0, id="x265-hvc1"),
+    ],
+)
+def test_encode_mp4_with_cover(encoder_id, settings, expected_codec, start_time, tmp_path):
+    """Cover art from an MKV source with font attachments is written to MP4 as an attached picture."""
+    if not has_ffmpeg_encoder(f"lib{encoder_id.split('_')[1]}"):
+        pytest.skip(f"{encoder_id} not available")
+    source = SOURCES["attachments"]
+    if not source.exists():
+        pytest.skip("Attachment test source not found")
+
+    output_path = tmp_path / f"cover_{encoder_id}.mp4"
+    work_path = tmp_path / "work"
+    work_path.mkdir()
+
+    fastflix = create_fastflix(
+        source_path=source,
+        encoder_settings=settings,
+        output_path=output_path,
+        work_path=work_path,
+    )
+    assert fastflix.current_video.attachment_tracks, "Test source should provide a cover"
+    if start_time:
+        # Output-side seek (fast seek off) must not drop the single cover packet
+        fastflix.current_video.video_settings.fast_seek = False
+        fastflix.current_video.video_settings.start_time = start_time
+
+    module = __import__(f"fastflix.encoders.{encoder_id}.command_builder", fromlist=["build"])
+    commands = module.build(fastflix)
+    assert commands
+
+    run_commands(commands, work_path)
+    data = verify_output(output_path, expected_codec)
+
+    covers = [
+        s
+        for s in data["streams"]
+        if s["codec_type"] == "video" and s.get("disposition", {}).get("attached_pic", 0) == 1
+    ]
+    assert len(covers) == 1, f"Cover missing from MP4. Streams: {[s['codec_type'] for s in data['streams']]}"
+    assert not [s for s in data["streams"] if s["codec_type"] == "attachment"]
 
 
 # ===========================================================================

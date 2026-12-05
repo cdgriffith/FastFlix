@@ -10,7 +10,7 @@ from typing import List, Tuple, Union, Optional
 import reusables
 from pydantic import BaseModel, Field
 
-from fastflix.encoders.common.attachments import build_attachments
+from fastflix.encoders.common.attachments import build_attachments, build_mp4_cover_inputs, build_mp4_cover_maps
 from fastflix.encoders.common.audio import build_audio
 from fastflix.encoders.common.subtitles import build_subtitle
 from fastflix.models.encode import MP4_MUXER_EXTENSIONS
@@ -607,7 +607,19 @@ def generate_all(
     mapped_attachment_count = sum(
         1 for track in fastflix.current_video.data_tracks if track.enabled and track.codec_type == "attachment"
     )
-    attachments_cmd = build_attachments(fastflix.current_video.attachment_tracks, mapped_attachment_count)
+    vs = fastflix.current_video.video_settings
+    # Reverse forces input-side seeking (see generate_ffmpeg_start)
+    input_seek = vs.fast_seek or bool(not disable_filters and vs.reverse_video)
+    cover_inputs: List[str] = []
+    output_path = fastflix.current_video.video_settings.output_path
+    if output_path and Path(output_path).suffix.lower() in MP4_MUXER_EXTENSIONS:
+        # MP4 cannot hold -attach streams (#789): covers become extra image inputs written as attached pictures
+        cover_inputs, cover_files = build_mp4_cover_inputs(
+            fastflix.current_video.attachment_tracks, None if input_seek else vs.start_time
+        )
+        attachments_cmd = build_mp4_cover_maps(len(cover_files), first_input_index=1 + len(extra_input_files))
+    else:
+        attachments_cmd = build_attachments(fastflix.current_video.attachment_tracks, mapped_attachment_count)
 
     enable_opencl = fastflix.opencl_support
     if "enable_opencl" in filters_extra:
@@ -650,10 +662,7 @@ def generate_all(
     # Build extra -i arguments for external subtitle files
     # When fast seek is used, -ss/-to before -i only apply to the next input.
     # External inputs need their own -ss/-to to stay in sync with the seeked video.
-    vs = fastflix.current_video.video_settings
     extra_inputs = []
-    # Reverse forces input-side seeking (see generate_ffmpeg_start)
-    input_seek = vs.fast_seek or bool(filters_cmd and vs.reverse_video)
     for file_path in extra_input_files:
         if input_seek:
             if vs.start_time:
@@ -661,6 +670,8 @@ def generate_all(
             if vs.end_time:
                 extra_inputs.extend(["-to", str(vs.end_time)])
         extra_inputs.extend(["-i", str(file_path)])
+    # Cover image inputs come after the external subtitle inputs, matching the indexes in attachments_cmd
+    extra_inputs.extend(cover_inputs)
 
     beginning = generate_ffmpeg_start(
         source=fastflix.current_video.source,
