@@ -106,9 +106,16 @@ class VideoLoadMixin:
                 signal.emit(int((i / total_items) * 100))
 
         self.disable_all()
-        self.container.status_bar.run_tasks(
-            [Task(t("Loading Videos"), open_em, {"paths": paths})], signal_task=True, can_cancel=True
-        )
+        # Saving the whole queue after every added file made large batches slow to a crawl (#782)
+        queue = self.video_options.queue
+        queue.defer_save = True
+        try:
+            self.container.status_bar.run_tasks(
+                [Task(t("Loading Videos"), open_em, {"paths": paths})], signal_task=True, can_cancel=True
+            )
+        finally:
+            queue.defer_save = False
+            queue.save()
         self.enable_all()
 
     def clear_current_video(self):
