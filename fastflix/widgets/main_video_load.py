@@ -232,6 +232,8 @@ class VideoLoadMixin:
         self.video_options.advanced.video_track_title.setText(video.video_settings.video_track_title)
 
         self.video_options.reload()
+        # Selecting the queued encoder can repopulate the output types with the saved default (#781)
+        self.widgets.output_type_combo.setCurrentText(fn.suffix)
         self.enable_all()
 
         self._start_cover_extraction()
