@@ -2,7 +2,7 @@
 
 ## Version 6.3.3
 
-* Fixing cover extraction re-enabling unchecked source covers when editing a queued encode (#789)
+* Fixing cover extraction re-enabling unchecked source covers when editing a queued encode (#789, thanks to PandaHUN777)
 * Fixing #789 MP4 output failing with "Could not find tag for codec none" when a cover is included; covers are written to MP4 as attached pictures (thanks to eikixsh)
 * Fixing #781 editing a queued encode switching its output container back to the default (MKV) when the queued encoder differs from the one shown (thanks to eikixsh)
 * Fixing #785 external subtitles on NVEncC / QSVEncC / VCEEncC losing their language, title and default / forced flags, and using forward slashes in Windows paths (thanks to MrWGT)
