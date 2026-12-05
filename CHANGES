@@ -5,6 +5,7 @@
 * Fixing cover extraction re-enabling unchecked source covers when editing a queued encode (#789)
 * Fixing #789 MP4 output failing with "Could not find tag for codec none" when a cover is included; covers are written to MP4 as attached pictures (thanks to eikixsh)
 * Fixing #781 editing a queued encode switching its output container back to the default (MKV) when the queued encoder differs from the one shown (thanks to eikixsh)
+* Fixing #785 external subtitles on NVEncC / QSVEncC / VCEEncC losing their language, title and default / forced flags, and using forward slashes in Windows paths (thanks to MrWGT)
 * Adding a `{profile}` output naming template variable with the selected profile name, e.g. `{source} ({profile})`; the generated file name updates when the profile is switched (thanks to Damundai, #414)
 * Fixing #250 #252 FastFlix failing to start with "PermissionError: [Errno 13]" when a folder was saved as the FFmpeg or FFprobe location; the ffmpeg / ffprobe inside that folder is used, or the tool is searched for again (thanks to Hudaldadi and soeryobadja)
 * Adding a Components Directory setting; FFmpeg, hdr10plus_tool, NVEncC, QSVEncC, VCEEncC and 7-Zip downloads from the Help menu are saved there and searched for there first, falling back to the default AppData locations when it is empty (thanks to 19Battlestar65)

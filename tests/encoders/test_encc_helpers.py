@@ -422,7 +422,7 @@ def test_build_subtitle_with_external_tracks(sample_subtitle_tracks):
 
     # External track should use --sub-source
     assert "--sub-source" in result
-    assert "/path/to/french.srt" in result
+    assert result[result.index("--sub-source") + 1] == "/path/to/french.srt:metadata=language=fre"
     # Embedded tracks should still be present
     assert "--sub-copy" in result
 
@@ -446,7 +446,7 @@ def test_build_subtitle_external_only():
     result = build_subtitle([external_track], [], 1080)
 
     assert "--sub-source" in result
-    assert "/path/to/english.srt" in result
+    assert result[result.index("--sub-source") + 1] == "/path/to/english.srt:metadata=language=eng"
     assert "--sub-copy" not in result
 
 
@@ -1093,3 +1093,45 @@ def test_build_subtitle_remove_metadata_clears_copied_tracks(sample_subtitle_tra
 def test_build_subtitle_keeps_metadata_by_default(sample_subtitle_tracks):
     subtitle_streams = [Box({"index": 0}), Box({"index": 1}), Box({"index": 2})]
     assert not [x for x in build_subtitle(sample_subtitle_tracks, subtitle_streams, 1080) if x.endswith("?clear")]
+
+
+def test_build_subtitle_external_disposition_language_and_title():
+    """#785: external subtitles keep their dispositions, language and title via --sub-source track params."""
+    from fastflix.models.encode import SubtitleTrack
+
+    external_track = SubtitleTrack(
+        index=0,
+        outdex=1,
+        language="deu",
+        title="Forced German",
+        subtitle_type="text",
+        enabled=True,
+        burn_in=False,
+        long_name="[EXT] subtitle.srt",
+        external=True,
+        file_path="/subtitles/subtitle.srt",
+        dispositions={"default": True, "forced": True, "hearing_impaired": False},
+    )
+
+    result = build_subtitle([external_track], [], 1080)
+
+    assert result == [
+        "--sub-source",
+        "/subtitles/subtitle.srt:disposition=default,forced;metadata=language=deu;metadata=title=Forced German",
+    ]
+
+
+def test_build_subtitle_external_without_metadata_is_plain_path():
+    """An external track with no language, title or dispositions passes only the file."""
+    from fastflix.models.encode import SubtitleTrack
+
+    external_track = SubtitleTrack(
+        index=0,
+        outdex=1,
+        subtitle_type="text",
+        enabled=True,
+        external=True,
+        file_path="/subtitles/subtitle.srt",
+    )
+
+    assert build_subtitle([external_track], [], 1080) == ["--sub-source", "/subtitles/subtitle.srt"]
