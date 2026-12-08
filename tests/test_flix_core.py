@@ -48,6 +48,59 @@ def test_concat_absolute_and_missing(tmp_path):
         flix.get_all_concat_items(lst)
 
 
+def _concat_list(tmp_path, count):
+    names = [f"part{i}.mkv" for i in range(count)]
+    for name in names:
+        (tmp_path / name).write_text("x")
+    lst = tmp_path / "list.txt"
+    lst.write_text("".join(f"file '{name}'\n" for name in names))
+    return lst
+
+
+def test_concat_item_follows_preview_slider(tmp_path):
+    # The preview slider runs from 1 to 100, each item gets an equal share of it
+    lst = _concat_list(tmp_path, 4)
+    picked = [flix.get_concat_item(lst, location).name for location in (1, 25, 26, 50, 51, 75, 76, 100)]
+    assert picked == [
+        "part0.mkv",
+        "part0.mkv",
+        "part1.mkv",
+        "part1.mkv",
+        "part2.mkv",
+        "part2.mkv",
+        "part3.mkv",
+        "part3.mkv",
+    ]
+
+
+def test_concat_item_long_list_reaches_every_item(tmp_path):
+    lst = _concat_list(tmp_path, 40)
+    picked = [flix.get_concat_item(lst, location).name for location in range(1, 101)]
+    assert set(picked) == {f"part{i}.mkv" for i in range(40)}
+    assert picked[0] == "part0.mkv"
+    assert picked[-1] == "part39.mkv"
+    assert picked == sorted(picked, key=lambda name: int(name[4:-4]))
+
+
+def test_concat_item_uses_slider_maximum(tmp_path):
+    lst = _concat_list(tmp_path, 3)
+    picked = [flix.get_concat_item(lst, location, maximum=300).name for location in (1, 100, 101, 200, 201, 300)]
+    assert picked == ["part0.mkv", "part0.mkv", "part1.mkv", "part1.mkv", "part2.mkv", "part2.mkv"]
+
+
+def test_concat_item_edges(tmp_path):
+    lst = _concat_list(tmp_path, 3)
+    assert flix.get_concat_item(lst).name == "part0.mkv"
+    assert flix.get_concat_item(lst, 0).name == "part0.mkv"
+    assert flix.get_concat_item(lst, 1000).name == "part2.mkv"
+    (tmp_path / "single").mkdir()
+    single = _concat_list(tmp_path / "single", 1)
+    assert [flix.get_concat_item(single, location).name for location in (0, 1, 50, 100)] == ["part0.mkv"] * 4
+    (tmp_path / "list.txt").write_text("# no files\n")
+    with pytest.raises(FlixError):
+        flix.get_concat_item(tmp_path / "list.txt", 50)
+
+
 def test_cropdetect_uses_frames_v(monkeypatch):
     captured = {}
 

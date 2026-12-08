@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 6.3.4
+
+* Fixing the preview of a concatenation list showing the last file at most preview slider positions (at every position for lists of fewer than 10 files); the slider now steps through every file in the list
+
 ## Version 6.3.3
 
 * Fixing cover extraction re-enabling unchecked source covers when editing a queued encode (#789, thanks to PandaHUN777)

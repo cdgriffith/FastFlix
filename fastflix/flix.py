@@ -280,17 +280,18 @@ def get_all_concat_items(file):
     return items
 
 
-def get_concat_item(file, location=0):
+def get_concat_item(file, location=0, maximum=100):
+    """Item of a concat list at preview slider position ``location`` (1 to ``maximum``), 0 for the first item.
+
+    The slider is split into equal parts, one per item, the same way preview_place maps it onto the duration.
+    """
     all_items = get_all_concat_items(file)
     if not all_items:
         raise FlixError("concat file must start with `file` on each line.")
-    if location == 0:
+    if location <= 0 or maximum <= 0:
         return all_items[0]
-    section = len(all_items) // 10
-    item_num = int((location * section)) - 1
-    if item_num >= len(all_items):
-        return all_items[-1]
-    return all_items[item_num]
+    item_num = int((location - 1) * len(all_items) / maximum)
+    return all_items[min(item_num, len(all_items) - 1)]
 
 
 def parse(app: FastFlixApp, **_):
