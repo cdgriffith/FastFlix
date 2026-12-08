@@ -2035,7 +2035,7 @@ class Main(VideoLoadMixin, EncodingMixin, PostEncodeMixin, QtWidgets.QWidget):
     @property
     def source_material(self):
         if self.app.fastflix.current_video.concat:
-            return get_concat_item(self.input_video, self.widgets.thumb_time.value())
+            return get_concat_item(self.input_video, self.widgets.thumb_time.value(), self.widgets.thumb_time.maximum())
         return self.input_video
 
     @staticmethod
