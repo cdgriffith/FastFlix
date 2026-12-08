@@ -97,6 +97,23 @@ def clean_file_string(source):
     return str(source).strip()
 
 
+# Bits per component in FFmpeg pixel format names, e.g. yuv420p10le, gbrap12be, gray16le, p010le, p210le, y210le
+_PIX_FMT_DEPTH = re.compile(r"^(?:yuva?4[0-4][0-4]p|gbra?p|gray|x2rgb|x2bgr|p[0-4]|y2)(\d{1,2})(?:le|be)$")
+# High bit depth formats whose names do not end in their bits per component
+_PIX_FMT_DEPTH_EXTRA = {
+    "nv20le": 10,
+    "nv20be": 10,
+    "rgb48le": 16,
+    "rgb48be": 16,
+    "bgr48le": 16,
+    "bgr48be": 16,
+    "rgba64le": 16,
+    "rgba64be": 16,
+    "bgra64le": 16,
+    "bgra64be": 16,
+}
+
+
 def guess_bit_depth(pix_fmt: str, color_primaries: str = None) -> int:
     eight = (
         "bgr0",
@@ -108,13 +125,10 @@ def guess_bit_depth(pix_fmt: str, color_primaries: str = None) -> int:
         "nv12",
         "nv12m",
         "nv16",
-        "nv20le",
         "nv21",
         "pal8",
         "rgb24",
-        "rgb48le",
         "rgba",
-        "rgba64le",
         "ya8",
         "yuv410p",
         "yuv411p",
@@ -127,15 +141,13 @@ def guess_bit_depth(pix_fmt: str, color_primaries: str = None) -> int:
         "yuva444p",
     )
 
-    ten = ("yuv420p10le", "yuv422p10le", "yuv444p10le", "gbrp10le", "gray10le", "p010le")
-    twelve = ("yuv420p12le", "yuv422p12le", "yuv444p12le", "gbrp12le", "gray12le")
-
     if pix_fmt in eight:
         return 8
-    if pix_fmt in ten:
-        return 10
-    if pix_fmt in twelve:
-        return 12
+    if pix_fmt in _PIX_FMT_DEPTH_EXTRA:
+        return _PIX_FMT_DEPTH_EXTRA[pix_fmt]
+    match = _PIX_FMT_DEPTH.match(pix_fmt or "")
+    if match:
+        return int(match.group(1))
 
     if color_primaries and color_primaries.startswith("bt2020"):
         return 10

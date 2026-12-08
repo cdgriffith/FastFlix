@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 6.3.4
+
+* Fixing source bit depth detection treating 16 bit RGB (rgb48le, rgba64le), nv20le and other high bit depth pixel formats missing from a short list (such as yuva444p10le, gbrap10le, yuv420p10be and 16 bit YUV) as 8 bit when FFprobe does not report bits_per_raw_sample; they were shown as 8-bit and NVEncC, QSVEncC and VCEEncC encoded them as 8 bit
+
 ## Version 6.3.3
 
 * Fixing cover extraction re-enabling unchecked source covers when editing a queued encode (#789, thanks to PandaHUN777)

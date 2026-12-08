@@ -153,3 +153,51 @@ def test_hdr10plus_tool_reaps_ffmpeg_on_error(monkeypatch):
     config = SimpleNamespace(ffmpeg="ffmpeg", hdr10plus_parser="parser")
     assert flix._detect_hdr10_plus_tool(_tool_app(), config, Box(index=0)) is False
     assert FakePopen.instances[0].killed
+
+
+@pytest.mark.parametrize(
+    "pix_fmt, expected",
+    [
+        ("yuv420p", 8),
+        ("yuvj420p", 8),
+        ("nv12", 8),
+        ("rgb24", 8),
+        ("gbrp", 8),
+        ("yuv420p10le", 10),
+        ("yuv422p10le", 10),
+        ("p010le", 10),
+        ("yuv444p12le", 12),
+        ("gray12le", 12),
+        # Previously counted as 8 bit
+        ("nv20le", 10),
+        ("rgb48le", 16),
+        ("rgba64le", 16),
+        # Previously unknown, so they fell back to 8 bit
+        ("yuv420p10be", 10),
+        ("yuva444p10le", 10),
+        ("gbrap10le", 10),
+        ("gbrap12le", 12),
+        ("yuv440p12le", 12),
+        ("p210le", 10),
+        ("p016le", 16),
+        ("y210le", 10),
+        ("x2rgb10le", 10),
+        ("yuv420p9le", 9),
+        ("yuv422p14le", 14),
+        ("yuv444p16le", 16),
+        ("gray16be", 16),
+        ("bgr48be", 16),
+    ],
+)
+def test_guess_bit_depth(pix_fmt, expected):
+    assert flix.guess_bit_depth(pix_fmt) == expected
+
+
+def test_guess_bit_depth_unknown_falls_back_to_primaries():
+    assert flix.guess_bit_depth("something_new", "bt2020") == 10
+    assert flix.guess_bit_depth("something_new", "bt709") == 8
+    assert flix.guess_bit_depth("", None) == 8
+    assert flix.guess_bit_depth(None, None) == 8
+    # A known pixel format wins over the primaries
+    assert flix.guess_bit_depth("yuv420p10le", "bt709") == 10
+    assert flix.guess_bit_depth("yuv420p", "bt2020") == 8
