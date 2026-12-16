@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## Version 6.3.4
 
 * Adding a `maintainer-check` Claude Code skill for triaging new PRs, issues, discussions and comments, security reviewing outside PRs before their CI runs, and planning releases
 * Changing PyPI releases to use Trusted Publishing instead of a stored PyPI password
