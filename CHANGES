@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+* Adding a `maintainer-check` Claude Code skill for triaging new PRs, issues, discussions and comments, security reviewing outside PRs before their CI runs, and planning releases
+* Changing PyPI releases to use Trusted Publishing instead of a stored PyPI password
+* Changing GitHub Actions workflows to pin every action to a commit SHA, use read-only tokens, not persist checkout credentials, and skip caching for release builds
+* Removing insecure workflow commands (`ACTIONS_ALLOW_UNSECURE_COMMANDS` / `::set-env`) from the build workflow
+
 ## Version 6.3.3
 
 * Fixing cover extraction re-enabling unchecked source covers when editing a queued encode (#789, thanks to PandaHUN777)

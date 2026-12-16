@@ -1,3 +1,7 @@
+# Builds the Linux, macOS and Windows executables on PRs and on pushes to master (the release builds).
+# All actions are pinned to full commit SHAs; the comment shows the matching release tag.
+# Caching is off because the master builds are the files attached to releases.
+
 name: Build executables
 on:
   push:
@@ -5,33 +9,44 @@ on:
   pull_request:
     branches: [ master, develop ]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build-nix:
     strategy:
       matrix:
         os: [ ubuntu-22.04, ubuntu-24.04, macos-15 ]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
           python-version: "3.13"
 
       - name: Install the latest version of uv and activate the environment
-        uses: astral-sh/setup-uv@v6
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
         with:
           activate-environment: true
+          enable-cache: false
 
       - name: Gather build version (*nix)
         run: |
           mkdir dist
-          echo "::set-env name=VERSION::$(python scripts/get_version.py)"
-          echo "::set-env name=ARCH::$(python scripts/get_arch.py)"
-          echo Building branch ${{ env.GITHUB_REF }} - version ${{ env.VERSION }} - on ${{ env.ARCH }}
-        env:
-          ACTIONS_ALLOW_UNSECURE_COMMANDS: true
+          echo "VERSION=$(python scripts/get_version.py)" >> "$GITHUB_ENV"
+          echo "ARCH=$(python scripts/get_arch.py)" >> "$GITHUB_ENV"
+
+      - name: Show build version
+        run: echo "Building $GITHUB_REF - version $VERSION - on $ARCH"
 
       - name: Install PySide6 apt Requirements
         run: |
@@ -56,21 +71,25 @@ jobs:
           dist/FastFlix --test
 
       - name: Archive excutables
+        env:
+          MATRIX_OS: ${{ matrix.os }}
         run: |
           pushd dist
-          7z a -mm=Deflate -mfb=258 -mpass=15 FastFlix_${{ env.VERSION }}_${{ matrix.os }}_${{ env.ARCH }}.zip *
+          7z a -mm=Deflate -mfb=258 -mpass=15 "FastFlix_${VERSION}_${MATRIX_OS}_${ARCH}.zip" *
           popd
 
       - name: Build Mac App
         if : ${{ startsWith(matrix.os, 'macos') }}
+        env:
+          MATRIX_OS: ${{ matrix.os }}
         run: |
-          uv run python scripts/build_mac_app.py ${{ matrix.os }}
+          uv run python scripts/build_mac_app.py "$MATRIX_OS"
           pushd dist
-          7z a -mm=Deflate -mfb=258 -mpass=15 FastFlix_${{ env.VERSION }}_appbundle_${{ matrix.os }}_${{ env.ARCH }}.zip FastFlix.app
+          7z a -mm=Deflate -mfb=258 -mpass=15 "FastFlix_${VERSION}_appbundle_${MATRIX_OS}_${ARCH}.zip" FastFlix.app
           popd
 
       - name: Upload executable artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: FastFlix_${{ env.VERSION }}_OUTER_DO_NOT_UPLOAD_${{ matrix.os }}_${{ env.ARCH }}
           path: dist/*.zip
@@ -79,33 +98,36 @@ jobs:
   build-windows-2022:
 
     runs-on: windows-2022
+    timeout-minutes: 60
 
     steps:
-    - uses: actions/checkout@v4
-    - uses: actions/setup-python@v5
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+      with:
+        persist-credentials: false
+
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
       with:
         python-version: "3.13"
 
     - name: Install the latest version of uv and activate the environment
-      uses: astral-sh/setup-uv@v6
+      uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
       with:
         activate-environment: true
+        enable-cache: false
 
     - name: Gather build version
       shell: powershell
       run: |
         mkdir dist
-        New-Item -Path Env: -Name VERSION -Value $(python.exe scripts\get_version.py)
-        echo "Building branch $env:GITHUB_REF - version $env:VERSION"
-        echo "::set-env name=VERSION::$env:VERSION"
-      env:
-        ACTIONS_ALLOW_UNSECURE_COMMANDS: true
+        $version = python.exe scripts\get_version.py
+        "VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+        echo "Building branch $env:GITHUB_REF - version $version"
 
     - name: Set up Go
-      uses: actions/setup-go@v5
+      uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
       with:
         go-version: "1.24"
-        cache-dependency-path: go.sum
+        cache: false
 
     - name: Install go-winres (icon / manifest / version resources)
       shell: bash
@@ -151,18 +173,18 @@ jobs:
     - name: Package installer and portable archive
       shell: cmd
       run: |
-        move dist\FastFlix_installer.exe dist\FastFlix_${{ env.VERSION }}_installer.exe
+        move dist\FastFlix_installer.exe dist\FastFlix_%VERSION%_installer.exe
         copy docs\build-licenses.txt dist\FastFlix\LICENSE
-        7z a -mm=Deflate -mfb=258 -mpass=15 dist\FastFlix_${{ env.VERSION }}_win64.zip .\dist\FastFlix\*
+        7z a -mm=Deflate -mfb=258 -mpass=15 dist\FastFlix_%VERSION%_win64.zip .\dist\FastFlix\*
 
     - name: Upload portable archive artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
       with:
         name: FastFlix_${{ env.VERSION }}_win64
         path: dist/FastFlix_${{ env.VERSION }}_win64.zip
 
     - name: Upload installer artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
       with:
         name: FastFlix_${{ env.VERSION }}_installer
         path: dist/FastFlix_${{ env.VERSION }}_installer.exe
