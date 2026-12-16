@@ -62,4 +62,5 @@ jobs:
       env:
         PYTEST_QT_API: pyside6
         QT_QPA_PLATFORM: offscreen
+        GITHUB_TOKEN: ${{ github.token }}
       run: uv run pytest tests -v
