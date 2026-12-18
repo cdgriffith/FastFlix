@@ -189,7 +189,7 @@ Audio:
   rus: Аудио
   por: Áudio
   swe: Ljud
-  pol: Audio
+  pol: Dźwięk
   ukr: Аудіо
   kor: 오디오
   ron: Audio
@@ -264,7 +264,7 @@ Auto Burn-in first forced or default subtitle track:
   rus: Автоматическое включение первой принудительной дорожки субтитров или дорожки субтитров по умолчанию
   por: Burn-in automático primeiro da legenda forçada ou padrão
   swe: Automatisk inbränning av första tvingade eller standard undertextspår
-  pol: Auto Burn-in pierwsza wymuszona lub domyślna ścieżka napisów
+  pol: Automatycznie wypal pierwszą wymuszoną lub domyślną ścieżkę napisów
   ukr: Автоматичне вбудовування першої примусової доріжки субтитрів або доріжки за замовчуванням
   kor: 자동 번인 첫 번째 강제 또는 기본 자막 트랙
   ron: Auto Burn-in prima piesă de subtitrare forțată sau implicită
@@ -294,7 +294,7 @@ Auto Crop - Finding black bars at:
   rus: Автообрезка - Нахождение черных полос в
   por: Recorte automático - Localizando barras pretas em
   swe: Automatisk beskärning - Hitta svarta streck vid
-  pol: Automatyczne kadrowanie - znajdowanie czarnych pasków przy
+  pol: Automatyczne kadrowanie – wykrywanie czarnych pasów w
   ukr: Автоматичне обрізання - знаходження чорних смуг на
   kor: 자동 자르기 - 다음에서 검은색 막대 찾기
   ron: Auto Crop - Găsirea barelor negre la
@@ -354,7 +354,7 @@ B Adapt:
   rus: B Адаптация
   por: Adaptação B
   swe: B Anpassning
-  pol: B Przyjęcie
+  pol: Akceptacja ramek B
   ukr: B Адаптуватися
   kor: B 적응
   ron: B Adaptare
@@ -399,7 +399,7 @@ Bit Depth:
   rus: Битовая глубина
   por: Profundidade de bits
   swe: Bitdjup
-  pol: Głębokość bitowa
+  pol: Głębia kolorów
   ukr: Глибина біта
   kor: 비트 깊이
   ron: Adâncimea biților
@@ -429,7 +429,7 @@ Bitrate:
   rus: Битрейт
   por: Taxa de bits
   swe: Bitrate
-  pol: Bitrate
+  pol: Przepływność
   ukr: Бітрейт
   kor: 비트 전송률
   ron: Bitrate
@@ -489,7 +489,7 @@ Both Passes:
   rus: Оба прохода
   por: Ambos os Passes
   swe: Båda passen
-  pol: Oba przejścia
+  pol: Kodowanie dwuprzebiegowe
   ukr: Обидві перепустки
   kor: 두 패스 모두
   ron: Ambele treceri
@@ -504,7 +504,7 @@ Bottom:
   rus: Дно
   por: Fundo
   swe: Botten
-  pol: Na dole
+  pol: Dół
   ukr: Дно.
   kor: 하단
   ron: Partea de jos
@@ -549,7 +549,7 @@ Bufsize:
   rus: Bufsize
   por: Bufsize
   swe: Bufsize
-  pol: Bufsize
+  pol: Rozmiar bufora
   ukr: Bufsize
   kor: Bufsize
   ron: Bufsize
@@ -564,7 +564,7 @@ Build:
   rus: Построить
   por: Build
   swe: Bygg
-  pol: Zbuduj
+  pol: Kompilacja
   ukr: Побудова
   kor: 빌드
   ron: Construiți
@@ -579,7 +579,7 @@ Burn In:
   rus: Записать на
   por: Burn In
   swe: Bränna in
-  pol: Spalić się
+  pol: Wypal napisy
   ukr: Burn In
   kor: 번 인
   ron: Burn In
@@ -744,7 +744,7 @@ Clean Old Logs:
   rus: Очистить старые журналы
   por: Limpar logs antigos
   swe: Rengör gamla stockar
-  pol: Czyszczenie starych kłód
+  pol: Wyczyść stare logi
   ukr: Чисті старі колоди
   kor: 오래된 로그 정리
   ron: Curățați buștenii vechi
@@ -759,7 +759,7 @@ Clear Completed:
   rus: Очистка завершена
   por: Limpar completados
   swe: Klart slutfört
-  pol: Wyczyszczone Zakończone
+  pol: Wyczyść ukończone
   ukr: Очистити Завершено
   kor: 완료 지우기
   ron: Clear Completat
@@ -819,7 +819,7 @@ Color Primaries:
   rus: Основные цвета
   por: Cores primárias
   swe: Grundfärger
-  pol: Prymitywy kolorystyczne
+  pol: Barwy podstawowe
   ukr: Кольорові праймери
   kor: 색상 원색
   ron: Primare de culoare
@@ -864,7 +864,7 @@ Color Transfer:
   rus: Передача цвета
   por: Transferência de cor
   swe: Färgöverföring
-  pol: Transfer kolorów
+  pol: Funkcja transferu
   ukr: Передача кольору
   kor: 컬러 전송
   ron: Transfer de culoare
@@ -969,7 +969,7 @@ Config File:
   rus: Файл конфигурации
   por: Arquivo de configuração
   swe: Konfigurationsfil
-  pol: Config File
+  pol: Plik konfiguracji
   ukr: Файл конфігурації
   kor: 구성 파일
   ron: Fișier de configurare
@@ -1014,7 +1014,7 @@ Conversion cancelled, delete incomplete file:
   rus: Преобразование отменено, удалите незавершенный файл
   por: Conversão cancelada, apagar arquivo incompleto
   swe: Konvertering avbruten, radera ofullständig fil
-  pol: Konwersja anulowana, usuń niekompletny plik
+  pol: Konwersja została anulowana. Usunąć niekompletny plik
   ukr: Перетворення скасовано, видаліть неповний файл
   kor: 변환 취소, 완료되지 않은 파일 삭제
   ron: Conversie anulată, ștergerea fișierului incomplet
@@ -1089,7 +1089,7 @@ Copy Commands:
   rus: Команды копирования
   por: Copiar comandos
   swe: Kommandon för kopiering
-  pol: Polecenia kopiowania
+  pol: Kopiuj polecenia
   ukr: Команди копіювання
   kor: 복사 명령
   ron: Comenzi de copiere
@@ -1104,7 +1104,7 @@ Copy Cover:
   rus: Копия обложки
   por: Copiar capa
   swe: Kopiera omslaget
-  pol: Kopia Okładka
+  pol: Użyj miniatury z pliku
   ukr: Копія обкладинки
   kor: 표지 복사
   ron: Coperta de copiere
@@ -1119,7 +1119,7 @@ Copy Landscape Cover:
   rus: Копия обложки "пейзаж"
   por: Copiar capa de paisagem
   swe: Kopiera landskapsomslag
-  pol: Kopia Okładka krajobrazowa
+  pol: Użyj poziomej miniatury
   ukr: Скопіювати обкладинку "Пейзаж
   kor: 조경 표지 복사
   ron: Copie Peisaj Coperta
@@ -1134,7 +1134,7 @@ Copy Small Cover (no preview):
   rus: Копия Малая обложка (без предпросмотра)
   por: Copiar capa pequena (sem visualização)
   swe: Kopiera litet omslag (ingen förhandsgranskning)
-  pol: Kopia Mała okładka (bez zapowiedzi)
+  pol: Użyj małej miniatury (bez podglądu)
   ukr: Копія маленької обкладинки (без попереднього перегляду)
   kor: 작은 표지 복사(미리 보기 없음)
   ron: Copie copertă mică (fără previzualizare)
@@ -1149,7 +1149,7 @@ Copy Small Landscape Cover  (no preview):
   rus: Копия малой обложки "пейзаж" (без предпросмотра)
   por: Copiar capa pequena de paisagem (sem visualização)
   swe: Kopiera litet landskapsomslag (ingen förhandsgranskning)
-  pol: Kopia Mała Okładka Krajobrazowa (bez podglądu)
+  pol: Użyj małej poziomej miniatury (bez podglądu)
   ukr: Скопіювати малу обкладинку (без попереднього перегляду)
   kor: 작은 조경 표지 복사(미리보기 없음)
   ron: Copie copertă mică pentru peisaj (fără previzualizare)
@@ -1314,7 +1314,7 @@ Cover:
   rus: Обложка
   por: Capa
   swe: Täckningen
-  pol: Okładka
+  pol: Miniatura
   ukr: Обкладинка
   kor: 커버
   ron: Copertă
@@ -1344,7 +1344,7 @@ Crop:
   rus: Обрезка
   por: Recortar
   swe: Grödor
-  pol: Uprawy
+  pol: Kadrowanie
   ukr: Обрізка
   kor: 자르기
   ron: Cultură
@@ -1359,7 +1359,7 @@ Crop Detect Points:
   rus: Точки обнаружения обрезки
   por: Pontos de detecção de corte
   swe: Skördepunkter för upptäckt av grödor
-  pol: Punkty wykrywania upraw
+  pol: Liczba punktów wykrywania kadrowania
   ukr: Точки виявлення обрізки
   kor: 자르기 감지 지점
   ron: Puncte de detectare a culturilor
@@ -1419,7 +1419,7 @@ Custom ffmpeg options:
   rus: Пользовательские параметры ffmpeg
   por: Opções ffmpeg personalizadas
   swe: Anpassade ffmpeg-alternativ
-  pol: Niestandardowe opcje ffmpeg
+  pol: Dodatkowe opcje FFmpeg
   ukr: Користувацькі параметри ffmpeg
   kor: 사용자 지정 ffmpeg 옵션
   ron: Opțiuni ffmpeg personalizate
@@ -1524,7 +1524,7 @@ Deinterlace:
   rus: Деинтерлейс
   por: Desentrelaçar
   swe: Deinterlace
-  pol: Deinterlace
+  pol: Usuwanie przeplotu
   ukr: Деінтерлейс
   kor: 디인터레이스
   ron: Deinterlace
@@ -1914,7 +1914,7 @@ Enabling cover thumbnails on your system:
   rus: Включение эскизов обложек в вашей системе
   por: Habilitando miniaturas de capa no seu sistema
   swe: Aktivera miniatyrbilder på ditt system
-  pol: Włączanie miniatur okładek w systemie
+  pol: Włącz wyświetlanie miniatur w systemie
   ukr: Увімкнення ескізів обкладинки у вашій системі
   kor: 시스템에서 표지 썸네일 사용 설정하기
   ron: Activarea miniaturilor de copertă pe sistemul dvs.
@@ -1974,7 +1974,7 @@ Encoding Queue:
   rus: Очередь кодирования
   por: Fila de codificação
   swe: Kö för kodning
-  pol: Kolejka kodowania
+  pol: Kolejka zadań
   ukr: Черга кодування
   kor: 인코딩 대기열
   ron: Coadă de codificare
@@ -2004,7 +2004,7 @@ Encoding command:
   rus: Команда кодирования
   por: Comando de codificação
   swe: Kommando för kodning
-  pol: Polecenie kodowania
+  pol: Zadanie kodowania
   ukr: Команда кодування
   kor: 인코딩 명령
   ron: Comanda de codificare
@@ -2214,7 +2214,7 @@ Extract:
   rus: Извлечение
   por: Extrair
   swe: Utdrag
-  pol: Wyciąg
+  pol: Wyodrębnij
   ukr: Витяг
   kor: 추출
   ron: Extras
@@ -2484,7 +2484,7 @@ Force HDR10 signaling:
   rus: Принудительная передача сигнала HDR10
   por: Forçar sinalização HDR10
   swe: Forcera HDR10-signalering
-  pol: Wymuszenie sygnalizacji HDR10
+  pol: Wymuś sygnalizację HDR10
   ukr: Примусовий сигнал HDR10
   kor: 강제 HDR10 신호
   ron: Forțați semnalizarea HDR10
@@ -2499,7 +2499,7 @@ Frame Threads:
   rus: Кадровые потоки
   por: Threads por frame
   swe: Ramtrådar
-  pol: Gwinty ramy
+  pol: Liczba wątków
   ukr: Каркасні різьблення
   kor: 프레임 스레드
   ron: Fire de cadru
@@ -3039,7 +3039,7 @@ Landscape Cover:
   rus: Пейзажная обложка
   por: Capa de paisagem
   swe: Landskapstäckning
-  pol: Osłona krajobrazu
+  pol: Miniatura pozioma
   ukr: Ландшафтний покрив
   kor: 조경 커버
   ron: Acoperire peisagistică
@@ -3069,7 +3069,7 @@ Left:
   rus: Слева
   por: Esquerda
   swe: Vänster
-  pol: Lewa
+  pol: Lewo
   ukr: Ліворуч.
   kor: 왼쪽
   ron: Stânga
@@ -3084,7 +3084,7 @@ Level:
   rus: Уровень
   por: Nível
   swe: Nivå
-  pol: Poziom
+  pol: Poziom kodowania
   ukr: Рівень
   kor: 레벨
   ron: Nivel
@@ -3144,7 +3144,7 @@ Lossless:
   rus: Без потерь
   por: Lossless
   swe: Förlustfri
-  pol: Bezstratna
+  pol: Tryb bezstratny
   ukr: Без втрат
   kor: 무손실
   ron: Fără pierderi
@@ -3174,7 +3174,7 @@ Max Muxing Queue Size:
   rus: Максимальный размер очереди мультиплексирования
   por: Tamanho máximo da fila de muxing
   swe: Maximal storlek på kö för samkörning
-  pol: Maks. rozmiar kolejki muxingu
+  pol: Rozmiar bufora
   ukr: Максимальний розмір черги мікшування
   kor: 최대 믹싱 대기열 크기
   ron: Mărimea maximă a cozii de mutare
@@ -3204,7 +3204,7 @@ Maximum B frames:
   rus: Максимум кадров B
   por: Número máximo de B-frames
   swe: Maximalt antal B-ramar
-  pol: Maksymalne ramki B
+  pol: Maksymalna liczba ramek B
   ukr: Максимум кадрів B
   kor: 최대 B 프레임
   ron: Număr maxim de cadre B
@@ -3234,7 +3234,7 @@ Maxrate:
   rus: Максимальная скорость
   por: Maxrate
   swe: Maxrate
-  pol: Maxrate
+  pol: Maksymalna przepływność
   ukr: Максимальна швидкість
   kor: Maxrate
   ron: Maxrate
@@ -3414,7 +3414,7 @@ No Flip:
   rus: Без поворота
   por: Sem inversão
   swe: Ingen flip
-  pol: No Flip
+  pol: Bez odbicia
   ukr: Ніякого перевороту.
   kor: 플립 없음
   ron: Nu Flip
@@ -3654,7 +3654,7 @@ Open Directory:
   rus: Открыть каталог
   por: Abrir diretório
   swe: Öppen katalog
-  pol: Katalog otwarty
+  pol: Otwórz folder
   ukr: Відкрити каталог
   kor: 디렉터리 열기
   ron: Director deschis
@@ -3669,7 +3669,7 @@ Open Log Directory:
   rus: Открыть каталог журналов
   por: Abrir diretório de log
   swe: Öppna loggkatalogen
-  pol: Otwarty katalog dzienników
+  pol: Otwórz folder dzienników
   ukr: Відкрити каталог журналів
   kor: 로그 디렉터리 열기
   ron: Deschideți directorul de jurnal
@@ -3714,7 +3714,7 @@ Output FPS:
   rus: Выходной FPS
   por: FPS da saída
   swe: Utgående FPS
-  pol: Wyjście FPS
+  pol: Wyjściowa liczba klatek na sekundę
   ukr: Вихідний FPS
   kor: 출력 FPS
   ron: FPS de ieșire
@@ -3759,7 +3759,7 @@ Override Source FPS:
   rus: Переопределение исходного FPS
   por: Sobrescrever FPS da fonte
   swe: åsidosätta källan FPS
-  pol: Zastąpić źródło FPS
+  pol: Zastąp źródłową liczbę klatek
   ukr: Перевизначити вихідний FPS
   kor: 소스 FPS 재정의
   ron: Suprascrieți sursa FPS
@@ -3774,7 +3774,7 @@ Override the preset rate-control:
   rus: Отмена предустановленного регулирования скорости
   por: Sobrescrever o controle de taxa do preset
   swe: åsidosätta den förinställda hastighetsregleringen
-  pol: Nadpisanie wstępnie ustawionej regulacji prędkości obrotowej
+  pol: Nadpisz ustawienia kontroli przepływności
   ukr: Замінити попередньо встановлений контроль швидкості
   kor: 사전 설정 속도 제어 재정의
   ron: Suprascrieți controlul ratei presetate
@@ -3834,7 +3834,7 @@ Pause Encode:
   rus: Приостановить кодирование
   por: Pausar codificação
   swe: Pausa Kodning
-  pol: Pauza Koduj
+  pol: Wstrzymaj kodowanie
   ukr: Кодування паузи
   kor: 인코딩 일시 중지
   ron: Pauză Codificare
@@ -3954,7 +3954,7 @@ Poster Cover:
   rus: Обложка плаката
   por: Capa de pôster
   swe: Affischomslag
-  pol: Okładka plakatu
+  pol: Miniatura plakatu
   ukr: Обкладинка плаката
   kor: 포스터 표지
   ron: Coperta posterului
@@ -3969,7 +3969,7 @@ Preserve:
   rus: Сохранить
   por: Preservar
   swe: Bevara
-  pol: Zachować
+  pol: Dołącz napisy
   ukr: Заповідник
   kor: 보존
   ron: Păstrați
@@ -3984,7 +3984,7 @@ Preset:
   rus: Предустановка
   por: Preset
   swe: Förinställd
-  pol: Wstępnie ustawiony
+  pol: Ustawienia presetu
   ukr: Попереднє налаштування
   kor: 사전 설정
   ron: Preset
@@ -4014,7 +4014,7 @@ Profile_encoderopt:
   rus: Профиль_опции_энкодера
   por: Profile_encoderopt
   swe: Profile
-  pol: Profil
+  pol: Profil kodowania
   ukr: Profile_encoderopt
   kor: 프로필_인코더옵트
   ron: Profil_encoderopt
@@ -4119,7 +4119,7 @@ Quality:
   rus: Качество
   por: Qualidade
   swe: Kvalitet
-  pol: Jakość
+  pol: Jakość obrazu
   ukr: Якість
   kor: 품질
   ron: Calitate
@@ -4224,7 +4224,7 @@ RC Lookahead:
   rus: RC Опережение
   por: RC Lookahead
   swe: RC Lookahead
-  pol: RC Lookahead
+  pol: Wyprzedzająca analiza RC
   ukr: ТЦ Lookahead
   kor: RC 룩어헤드
   ron: RC Lookahead
@@ -4254,7 +4254,7 @@ Rate Control:
   rus: Контроль скорости
   por: Controle de taxa
   swe: Kontroll av hastighet
-  pol: Kontrola stawek
+  pol: Kontrola przepływności
   ukr: Контроль швидкості
   kor: 속도 제어
   ron: Controlul ratei
@@ -4269,7 +4269,7 @@ Raw Commands:
   rus: Необработанные команды
   por: Comandos brutos
   swe: Råkommandon
-  pol: Polecenia surowe
+  pol: Polecenia kodera
   ukr: Сирі команди
   kor: 원시 명령
   ron: Comenzi brute
@@ -4284,7 +4284,7 @@ Ready to encode:
   rus: Готовность к кодированию
   por: Pronto para codificar
   swe: Redo att koda
-  pol: Gotowość do kodowania
+  pol: Gotowy do kodowania
   ukr: Готові до кодування
   kor: 인코딩 준비 완료
   ron: Gata de codificare
@@ -4389,7 +4389,7 @@ Repeat Headers:
   rus: Повторяющиеся заголовки
   por: Repetir cabeçalhos
   swe: Upprepa rubriker
-  pol: Powtarzanie nagłówków
+  pol: Powtarzanie nagłówków GOP
   ukr: Повторювані заголовки
   kor: 반복 헤더
   ron: Repetarea antetului
@@ -4404,7 +4404,7 @@ Report Issue:
   rus: Выпуск отчета
   por: Relatar problema
   swe: Rapportera frågan
-  pol: Raport Wydanie
+  pol: Zgłoś problem
   ukr: Випуск звіту
   kor: 이슈 보고
   ron: Raport de emisiune
@@ -4554,7 +4554,7 @@ Same as Source:
   rus: То же, что и источник
   por: Igual à fonte
   swe: Samma som för källan
-  pol: Tak jak w przypadku źródła
+  pol: Taki jak źródło
   ukr: Те саме, що й Джерело
   kor: 소스와 동일
   ron: Același ca și Sursa
@@ -4929,7 +4929,7 @@ Source:
   rus: Источник
   por: Fonte
   swe: Källa
-  pol: Źródło
+  pol: Plik źródłowy
   ukr: Джерело
   kor: 출처
   ron: Sursa
@@ -4944,7 +4944,7 @@ Source Details:
   rus: Детали источника
   por: Detalhes da fonte
   swe: Information om källan
-  pol: Źródło Szczegóły
+  pol: Szczegóły źródła
   ukr: Інформація про джерело
   kor: 소스 세부 정보
   ron: Sursa Detalii
@@ -4959,7 +4959,7 @@ Source Frame Rate:
   rus: Частота кадров источника
   por: Taxa de frames da fonte
   swe: Källans bildfrekvens
-  pol: Źródło Częstotliwość odświeżania
+  pol: Źródłowa liczba klatek
   ukr: Вихідна частота кадрів
   kor: 소스 프레임 레이트
   ron: Rata de cadru sursă
@@ -5004,7 +5004,7 @@ Spatial AQ:
   rus: Пространственный AQ
   por: AQ Espacial
   swe: Rumsligt AQ
-  pol: Przestrzenna AQ
+  pol: AQ przestrzenne
   ukr: Просторова добротність
   kor: 공간 AQ
   ron: AQ spațial
@@ -5064,7 +5064,7 @@ Strength:
   rus: Сила
   por: Intensidade
   swe: Styrka
-  pol: Wytrzymałość
+  pol: Intensywność
   ukr: Сила
   kor: 힘
   ron: Putere
@@ -5349,7 +5349,7 @@ Tier:
   rus: Ярус
   por: Nível
   swe: Nivå
-  pol: Poziom
+  pol: Poziom profilu
   ukr: Ярус
   kor: 계층
   ron: Nivel
@@ -5454,7 +5454,7 @@ Top:
   rus: Верх
   por: Topo
   swe: Topp
-  pol: Top
+  pol: Góra
   ukr: Верхня частина
   kor: Top
   ron: Top
@@ -5484,7 +5484,7 @@ Tune:
   rus: Настроить
   por: Ajustar
   swe: Stäm av
-  pol: Dostosuj
+  pol: Typ zawartości
   ukr: Налаштовання
   kor: Tune
   ron: Tune
@@ -5565,7 +5565,7 @@ Use B frames as references:
   ron: Utilizați cadrele B ca referință
 Use Sane Audio Selection (customizable in config file):
   deu: Nur sinnvolle Audioformate vorschlagen (anpassbar in der Konfigurationsdatei)
-  eng: Use Sane Audio Selection (updatable in config file)
+  eng: Use Sane Audio Selection (updatable in  config file)
   fra: Utiliser la sélection audio Sane (actualisable dans le fichier de configuration)
   ita: Utilizzare Sane Audio Selection (aggiornabile nel file configurazione)
   spa: Usar la Selección de Audio Sane (actualizable en el archivo de configuración)
@@ -6654,7 +6654,7 @@ preset:
   rus: 'предустановка: Чем медленнее предустановка, тем лучше сжатие и качество'
   por: 'preset: Quanto mais lento o preset, melhor a compressão e a qualidade'
   swe: 'förinställd: Ju långsammare förinställning, desto bättre komprimering och kvalitet.'
-  pol: 'ustawienie wstępne: Im wolniejszy preset, tym lepsza kompresja i jakość.'
+  pol: 'ustawienia presetu: Im wolniejszy preset, tym lepsza kompresja i jakość.'
   ukr: 'пресет: Чим повільніше попереднє налаштування, тим краще стиснення та якість'
   kor: '프리셋: 프리셋: 프리셋이 느릴수록 압축 및 품질이 향상됩니다.'
   ron: 'presetate: Cu cât este mai lentă presetarea, cu atât este mai bună compresia și calitatea.'
@@ -7299,7 +7299,7 @@ Concatenation Builder:
   rus: Конструктор конкатенации
   por: Construtor de concatenação
   swe: Byggare för sammankoppling
-  pol: Konstruktor konkatenacji
+  pol: Kreator łączenia plików
   ukr: Конструктор конкатенації
   kor: 연결 빌더
   ron: Constructor de concatenare
@@ -7374,7 +7374,7 @@ Resolution:
   rus: Разрешение
   por: Resolução
   swe: Upplösning
-  pol: Rezolucja
+  pol: Rozdzielczość
   ukr: Резолюція
   kor: 해상도
   ron: Rezoluția
@@ -7434,7 +7434,7 @@ Load:
   rus: Загрузка
   por: Carregar
   swe: Ladda
-  pol: Obciążenie
+  pol: Wczytaj
   ukr: Завантажити
   kor: 로드
   ron: Încărcare
@@ -7584,7 +7584,7 @@ It is NOT supported by VCE or NVENC encoders, it will break the encoding:
   rus: Он НЕ поддерживается кодировщиками VCE или NVENC, это нарушит кодирование
   por: Isso NÃO é suportado pelos codificadores VCE ou NVENC, quebrará a codificação
   swe: Den stöds INTE av VCE- eller NVENC-kodare, eftersom den bryter kodningen.
-  pol: NIE jest obsługiwany przez kodery VCE lub NVENC, spowoduje to przerwanie kodowania.
+  pol: NIE jest obsługiwane przez kodery VCE ani NVENC, ponieważ spowoduje przerwanie procesu kodowania.
   ukr: НЕ підтримується кодувальниками VCE або NVENC, це призведе до порушення кодування
   kor: VCE 또는 NVENC 인코더에서는 지원되지 않으며 인코딩이 손상됩니다.
   ron: NU este suportat de codificatoarele VCE sau NVENC, va întrerupe codificarea.
@@ -7695,7 +7695,7 @@ Audio Select:
   ron: Selectare audio
 Passthrough All:
   eng: Passthrough All
-  pol: Passthrough Wszystkie
+  pol: Wszystkie bez konwersji
   deu: Durchleitung Alle
   fra: Passthrough Tous
   ita: Passthrough Tutti
@@ -8394,7 +8394,7 @@ Load Queue:
   rus: Загрузить очередь
   por: Carregar fila
   swe: Belastningskö
-  pol: Kolejka ładunkowa
+  pol: Otwórz kolejkę
   ukr: Черга завантаження
   kor: 로드 대기열
   ron: Coadă de încărcare
@@ -8484,7 +8484,7 @@ Unselect All:
   rus: Снять выбор всего
   por: Desmarcar tudo
   swe: Avmarkera alla
-  pol: Nie wybieraj wszystkich
+  pol: Odznacz wszystko
   ukr: Зняти позначку з усіх
   kor: 모두 선택 취소
   ron: Deosebiți toate
@@ -8499,7 +8499,7 @@ Preserve All:
   rus: Сохранить все
   por: Preservar tudo
   swe: Bevara allt
-  pol: Zachować wszystko
+  pol: Zachowaj wszystko
   ukr: Зберегти все
   kor: 모두 보존
   ron: Păstrați totul
@@ -8589,7 +8589,7 @@ No Default Source Folder:
   rus: Нет Исходной папки по умолчанию
   por: Nenhuma pasta de origem padrão
   swe: Ingen standardkällmapp
-  pol: Nie Domyślny folder źródłowy
+  pol: Brak domyślnego folderu źródłowego
   ukr: Відсутня папка джерела за замовчуванням
   kor: 기본 소스 폴더 없음
   ron: Nu există dosar sursă implicit
@@ -8604,7 +8604,7 @@ Stay on Top:
   rus: Оставаться поверх
   por: Ficar no topo
   swe: Håll dig på topp
-  pol: Zostań na szczycie
+  pol: Zawsze na wierzchu
   ukr: Залишайтеся на висоті
   kor: 최신 정보 유지
   ron: Rămâneți în top
@@ -8649,7 +8649,7 @@ Load Directory:
   rus: Загрузить каталог
   por: Carregar diretório
   swe: Lasta in katalogen
-  pol: Katalog ładunków
+  pol: Wczytaj folder
   ukr: Завантажити каталог
   kor: 디렉토리 로드
   ron: Încărcați directorul
@@ -8694,7 +8694,7 @@ Long Edge:
   rus: Длинная кромка
   por: Borda longa
   swe: Lång kant
-  pol: Długa krawędź
+  pol: Dłuższy bok
   ukr: Довгий край
   kor: 긴 가장자리
   ron: Marginea lungă
@@ -8724,7 +8724,7 @@ Folder:
   rus: Папка
   por: Pasta
   swe: Mapp
-  pol: Folder
+  pol: Folder docelowy
   ukr: Папка
   kor: 폴더
   ron: Dosar
@@ -9734,7 +9734,7 @@ Forced:
   rus: Принудительный
   por: Forçado
   swe: Tvingad
-  pol: Wymuszona
+  pol: Wymuszone
   ukr: Змушений
   kor: 강제
   ron: Forțat
@@ -9749,7 +9749,7 @@ Default:
   rus: По умолчанию
   por: Padrão
   swe: Standard
-  pol: Domyślnie
+  pol: Domyślne
   ukr: За замовчуванням
   kor: 기본값
   ron: Implicit
@@ -9929,7 +9929,7 @@ Dispositions:
   rus: Диспозиции
   por: Disposições
   swe: Dispositioner
-  pol: Dyspozycje
+  pol: Flagi ścieżki
   ukr: Диспозиції
   kor: 처분
   ron: Dispoziții
@@ -10378,7 +10378,7 @@ Passes:
   rus: Проходит
   por: Passa
   swe: Godkänt
-  pol: Przełęcze
+  pol: Liczba przebiegów
   chs: 通过
   ukr: Перепустки
   kor: 패스
@@ -10393,7 +10393,7 @@ Custom:
   rus: Пользовательский
   por: Personalizado
   swe: Anpassad
-  pol: Niestandardowe
+  pol: Wartość własna
   chs: 定制
   ukr: Нестандартний
   kor: 사용자 지정
@@ -10663,7 +10663,7 @@ Download Stable FFmpeg:
   rus: Скачать стабильный FFmpeg
   por: Descarregar o Stable FFmpeg
   swe: Ladda ner stabil FFmpeg
-  pol: Pobierz Stable FFmpeg
+  pol: Pobierz Stabilny FFmpeg
   chs: 下载稳定版 FFmpeg
   ukr: Завантажити стабільний FFmpeg
   kor: 안정적인 FFmpeg 다운로드
@@ -10963,7 +10963,7 @@ Bufsize is optional for rigaya encoders, others need both:
   rus: Bufsize необязателен для кодировщиков rigaya, остальным нужны оба значения
   por: Bufsize é opcional para os codificadores rigaya, os restantes precisam de ambos
   swe: Bufsize är valfritt för rigaya-kodare, andra kräver båda
-  pol: Bufsize jest opcjonalny dla koderów rigaya, pozostałe wymagają obu wartości
+  pol: Rozmiar bufora jest opcjonalny dla koderów rigaya, pozostałe wymagają obu wartości
   chs: rigaya 编码器的 Bufsize 为可选，其他编码器需要两者都填写
   ukr: Bufsize необов'язковий для кодувальників rigaya, іншим потрібні обидва значення
   kor: rigaya 인코더에서는 Bufsize가 선택 사항이며, 다른 인코더는 둘 다 필요합니다
@@ -11323,7 +11323,7 @@ Flip:
   rus: Флип
   por: Flip
   swe: Vändning
-  pol: Klapka
+  pol: Odbicie
   chs: 翻转
   ukr: Переверни.
   kor: 플립
@@ -11443,7 +11443,7 @@ Exact:
   rus: Точный адрес
   por: Exato
   swe: Exakt
-  pol: Dokładny
+  pol: Dokładnie
   chs: 精确
   ukr: Точно.
   kor: 정확한
@@ -11458,7 +11458,7 @@ Start/End Time:
   rus: Время начала/окончания
   por: Hora de início/fim
   swe: Start- och sluttid
-  pol: Czas rozpoczęcia/zakończenia
+  pol: Czas rozpoczęcia / zakończenia
   chs: 开始/结束时间
   ukr: Час початку/закінчення
   kor: 시작/종료 시간
@@ -12013,7 +12013,7 @@ AQ Mode:
   rus: Режим AQ
   por: Modo AQ
   swe: AQ-läge
-  pol: Tryb AQ
+  pol: Tryb adaptacyjnej kwantyzacji (AQ)
   chs: AQ 模式
   ukr: Режим AQ
   kor: AQ 모드
@@ -12943,7 +12943,7 @@ Video Info:
   rus: Видеоинформация
   por: Informações sobre o vídeo
   swe: Videoinformation
-  pol: Informacje wideo
+  pol: Informacje o wideo
   chs: 视频信息
   ukr: Інформація про відео
   kor: 비디오 정보
@@ -13342,7 +13342,7 @@ Visual Crop:
   rus: Визуальное обрезание
   por: Corte visual
   swe: Visuell beskärning
-  pol: Visual Crop
+  pol: Kadrowanie obrazu
   chs: 视觉裁剪
   ukr: Візуальне обрізання
   kor: 시각적 자르기
@@ -14902,7 +14902,7 @@ Toggle horizontal flip:
   rus: Переключение горизонтального переворота
   por: Alternar inversão horizontal
   swe: Växla horisontell flip
-  pol: Przełącz poziomą klapkę
+  pol: Odbij poziomo
   chs: 切换水平翻转
   ukr: Горизонтальне перевертання
   kor: 수평 뒤집기 토글
@@ -14917,7 +14917,7 @@ Toggle vertical flip:
   rus: Переключение вертикального переворота
   por: Alternar inversão vertical
   swe: Växla vertikal flip
-  pol: Przełącz przerzucanie w pionie
+  pol: Odbij pionowo
   chs: 切换垂直翻转
   ukr: Перемикач вертикального перегортання
   kor: 세로 뒤집기 토글
@@ -15386,7 +15386,7 @@ Temporal AQ:
   rus: Темпоральный AQ
   por: QA temporal
   swe: Temporär AQ
-  pol: Czasowe AQ
+  pol: AQ czasowe
   chs: 时间性 AQ
   ukr: Темпоральна амплітуда
   kor: 시간적 AQ
@@ -15461,7 +15461,7 @@ Reverse Video:
   rus: Обратное видео
   por: Vídeo invertido
   swe: Omvänd video
-  pol: Odwrócone wideo
+  pol: Odwróć wideo
   chs: 反向视频
   ukr: Зворотне відео
   kor: 리버스 비디오
@@ -17007,7 +17007,7 @@ Strict Interleaving:
   rus: Строгое чередование
   por: Intercalação estrita
   swe: Strikt interfoliering
-  pol: Ścisły przeplot
+  pol: Ścisłe przeplatanie
   ukr: Суворе чергування
   kor: 엄격한 인터리빙
   ron: Intercalare strictă
@@ -17043,6 +17043,7 @@ Passes -max_interleave_delta 0 so copied audio stays interleaved with the video 
   ron: Auto îl activează doar dacă nu sunt păstrate fluxuri de subtitrări, date sau copertă, deoarece fluxurile rare pot face FFmpeg să păstreze în memorie o mare parte din videoclip
 Components Directory:
   eng: Components Directory
+  pol: Katalog komponentów
 Could not create / access components directory:
   eng: Could not create / access components directory
 Downloaded components (FFmpeg, NVEnc, QSVEnc, VCEEnc, etc.) are saved to and searched for here first.:
