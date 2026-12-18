@@ -24,7 +24,7 @@ AQ Strength:
   rus: Сила AQ
   por: Intensidade de AQ
   swe: AQ styrka
-  pol: Siła AQ
+  pol: Intensywność AQ
   ukr: Сила AQ
   kor: AQ 강도
   ron: Puterea AQ
@@ -1989,7 +1989,7 @@ Encoding Status:
   rus: Статус кодирования
   por: Status de codificação
   swe: Kodning Status
-  pol: Status kodowania
+  pol: Stan kodowania
   ukr: Статус кодування
   kor: 인코딩 상태
   ron: Stare de codificare
@@ -2394,7 +2394,7 @@ Fast first pass:
   rus: Быстрый первый проход
   por: Primeira passagem rápida
   swe: Snabb första passage
-  pol: Szybki pierwszy przejazd
+  pol: Szybszy pierwszy przebieg
   ukr: Швидкий перший прохід
   kor: 빠른 첫 패스
   ron: Prima trecere rapidă
@@ -3129,7 +3129,7 @@ Lookahead:
   rus: Опережение
   por: Lookahead
   swe: Förhandsgranskning
-  pol: Lookahead
+  pol: Analiza wyprzedzająca (Lookahead)
   ukr: Попереду.
   kor: 룩어헤드
   ron: Privire în perspectivă
@@ -3309,7 +3309,7 @@ Multipass:
   rus: Многопроходная
   por: Multipass
   swe: Multipass
-  pol: Multipass
+  pol: Wieloprzebiegowość
   ukr: Мультипропуск
   kor: 멀티패스
   ron: Multipass
@@ -4224,7 +4224,7 @@ RC Lookahead:
   rus: RC Опережение
   por: RC Lookahead
   swe: RC Lookahead
-  pol: Wyprzedzająca analiza RC
+  pol: Analiza wyprzedzająca (Lookahead)
   ukr: ТЦ Lookahead
   kor: RC 룩어헤드
   ron: RC Lookahead
@@ -4479,7 +4479,7 @@ Row Multi-Threading:
   rus: Многопоточность строк
   por: Multithreading de linhas
   swe: Flertrådig rad
-  pol: Wielowątkowość wierszy
+  pol: Wielowątkowe przetwarzanie wierszy
   ukr: Багатонитковість рядів
   kor: 행 멀티 스레딩
   ron: Rândul Multi-Threading
@@ -4854,7 +4854,7 @@ Single Pass (CRF):
   rus: Однократный проход (CRF)
   por: Passe único (CRF)
   swe: Enkel passage (CRF)
-  pol: Pojedynczy przejazd (CRF)
+  pol: Jednoprzebiegowe (CRF)
   ukr: Одноразовий пропуск (CRF)
   kor: 싱글 패스(CRF)
   ron: O singură trecere (CRF)
@@ -4944,7 +4944,7 @@ Source Details:
   rus: Детали источника
   por: Detalhes da fonte
   swe: Information om källan
-  pol: Szczegóły źródła
+  pol: Szczegóły źródłowe
   ukr: Інформація про джерело
   kor: 소스 세부 정보
   ron: Sursa Detalii
@@ -5364,7 +5364,7 @@ Tile Columns:
   rus: Столбцы плитки
   por: Colunas
   swe: Kakelpelare
-  pol: Kolumny dachówkowe
+  pol: Kolumny kafelków
   ukr: Плиточні колони
   kor: 타일 기둥
   ron: Coloane de faianță
@@ -5379,7 +5379,7 @@ Tile Rows:
   rus: Строки плитки
   por: Linhas
   swe: Rader av kakelplattor
-  pol: Rzędy dachówek
+  pol: Wiersze kafelków
   ukr: Ряди плитки
   kor: 타일 행
   ron: Rânduri de țiglă
@@ -5484,7 +5484,7 @@ Tune:
   rus: Настроить
   por: Ajustar
   swe: Stäm av
-  pol: Typ zawartości
+  pol: Typ materiału
   ukr: Налаштовання
   kor: Tune
   ron: Tune
@@ -10094,7 +10094,7 @@ Copy HDR10+:
   rus: Копировать HDR10+
   por: Copiar HDR10+
   swe: Kopiera HDR10+
-  pol: Skopiuj HDR10+
+  pol: Kopiuj metadane HDR10+
   ukr: Скопіювати HDR10+
   kor: HDR10+ 복사
   ron: Copiați HDR10+
@@ -12763,7 +12763,7 @@ Tune Content:
   rus: Содержание мелодии
   por: Conteúdo do Tune
   swe: Tune Innehåll
-  pol: Dostrajanie zawartości
+  pol: Dostrajanie do zawartości
   chs: 调整内容
   ukr: Зміст мелодії
   kor: 콘텐츠 조정
@@ -13237,7 +13237,7 @@ Copy Dolby Vision:
   rus: Копия Dolby Vision
   por: Copiar Dolby Vision
   swe: Kopia Dolby Vision
-  pol: Kopiowanie Dolby Vision
+  pol: Kopiuj metadane Dolby Vision
   chs: 复制杜比视界
   ukr: Копіювати Dolby Vision
   kor: 돌비 비전 복사
