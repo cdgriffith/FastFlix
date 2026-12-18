@@ -1404,7 +1404,7 @@ Custom NVEncC options:
   rus: Пользовательские опции NVEncC
   por: Opções NVEncC personalizadas
   swe: Anpassade NVEncC-alternativ
-  pol: Niestandardowe opcje NVEncC
+  pol: Dodatkowe opcje NVEncC
   ukr: Спеціальні опції NVEncC
   kor: 커스텀 NVEncC 옵션
   ron: Opțiuni NVEncC personalizate
@@ -7104,7 +7104,7 @@ Custom VCEEncC options:
   rus: Пользовательские опции VCEEncC
   por: Opções VCEEncC personalizadas
   swe: Anpassade VCEEncC-alternativ
-  pol: Niestandardowe opcje VCEEncC
+  pol: Dodatkowe opcje VCEEncC
   ukr: Користувацькі опції VCEEncC
   kor: 사용자 지정 VCEEncC 옵션
   ron: Opțiuni VCEEncC personalizate
@@ -8244,7 +8244,7 @@ Custom QSVEncC options:
   rus: Пользовательские опции QSVEncC
   por: Opções personalizadas QSVEncC
   swe: Anpassade QSVEncC-alternativ
-  pol: Niestandardowe opcje QSVEncC
+  pol: Dodatkowe opcje QSVEncC
   ukr: Користувацькі опції QSVEncC
   kor: 사용자 지정 QSVEncC 옵션
   ron: Opțiuni QSVEncC personalizate
