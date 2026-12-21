@@ -144,7 +144,7 @@ After Conversion:
   rus: После преобразования
   por: Após a conversão
   swe: Efter konvertering
-  pol: Po konwersji
+  pol: Po zakończeniu
   ukr: Після конверсії
   kor: 전환 후
   ron: După conversie
@@ -759,7 +759,7 @@ Clear Completed:
   rus: Очистка завершена
   por: Limpar completados
   swe: Klart slutfört
-  pol: Wyczyść ukończone
+  pol: Usuń ukończone
   ukr: Очистити Завершено
   kor: 완료 지우기
   ron: Clear Completat
@@ -999,7 +999,7 @@ Conversion:
   rus: Конвертация
   por: Conversão
   swe: Konvertering
-  pol: Konwersja
+  pol: Konwersja audio
   ukr: Конвертація
   kor: 전환
   ron: Conversie
@@ -1989,7 +1989,7 @@ Encoding Status:
   rus: Статус кодирования
   por: Status de codificação
   swe: Kodning Status
-  pol: Stan kodowania
+  pol: Status kodowania
   ukr: Статус кодування
   kor: 인코딩 상태
   ron: Stare de codificare
@@ -3309,7 +3309,7 @@ Multipass:
   rus: Многопроходная
   por: Multipass
   swe: Multipass
-  pol: Wieloprzebiegowość
+  pol: Kodowanie wieloprzebiegowe
   ukr: Мультипропуск
   kor: 멀티패스
   ron: Multipass
@@ -4119,7 +4119,7 @@ Quality:
   rus: Качество
   por: Qualidade
   swe: Kvalitet
-  pol: Jakość obrazu
+  pol: Jakość wideo
   ukr: Якість
   kor: 품질
   ron: Calitate
@@ -4269,7 +4269,7 @@ Raw Commands:
   rus: Необработанные команды
   por: Comandos brutos
   swe: Råkommandon
-  pol: Polecenia kodera
+  pol: Polecenia kodowania
   ukr: Сирі команди
   kor: 원시 명령
   ron: Comenzi brute
@@ -4944,7 +4944,7 @@ Source Details:
   rus: Детали источника
   por: Detalhes da fonte
   swe: Information om källan
-  pol: Szczegóły źródłowe
+  pol: Informacje o źródle
   ukr: Інформація про джерело
   kor: 소스 세부 정보
   ron: Sursa Detalii
@@ -7620,7 +7620,7 @@ Pause Warning:
   ron: Avertizare pauză
 First:
   eng: First
-  pol: Pierwszy
+  pol: Pierwsza
   deu: Erste
   fra: Premier
   ita: Prima
@@ -7635,7 +7635,7 @@ First:
   ron: Prima
 Last:
   eng: Last
-  pol: Ostatnio
+  pol: Ostatnia
   deu: Zuletzt
   fra: Dernier site
   ita: Ultimo
@@ -7710,7 +7710,7 @@ Passthrough All:
   ron: Passthrough Toate
 Add Pattern Match:
   eng: Add Pattern Match
-  pol: Dodaj dopasowanie wzoru
+  pol: Dodaj regułę
   deu: Mustervergleich hinzufügen
   fra: Ajouter une correspondance de motifs
   ita: Aggiungere la corrispondenza del modello
@@ -7740,7 +7740,7 @@ contains:
   ron: conține
 Match:
   eng: Match
-  pol: Mecz
+  pol: Wybór ścieżki
   deu: Spiel
   fra: Match
   ita: Partita
@@ -7755,7 +7755,7 @@ Match:
   ron: Meci
 Select By:
   eng: Select By
-  pol: Wybierz według
+  pol: Dopasuj wg
   deu: Auswählen nach
   fra: Sélectionner par
   ita: Seleziona per
@@ -8394,7 +8394,7 @@ Load Queue:
   rus: Загрузить очередь
   por: Carregar fila
   swe: Belastningskö
-  pol: Otwórz kolejkę
+  pol: Wczytaj kolejkę
   ukr: Черга завантаження
   kor: 로드 대기열
   ron: Coadă de încărcare
@@ -10648,7 +10648,7 @@ Pattern Match:
   rus: Соответствие шаблону
   por: Correspondência de padrões
   swe: Mönstermatchning
-  pol: Dopasowanie wzorca
+  pol: Reguły dopasowania
   chs: 模式匹配
   ukr: Збіг за зразком
   kor: 패턴 일치
