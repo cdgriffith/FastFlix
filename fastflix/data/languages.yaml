@@ -3894,7 +3894,7 @@ Please make sure seek method is set to exact:
   rus: Пожалуйста, убедитесь, что метод поиска установлен на точный
   por: Por favor, certifique-se de que o método de busca está definido como exato
   swe: Kontrollera att sökmetoden är inställd på exakt
-  pol: Upewnij się, że wybrano dokładnie jedną ścieżkę napisów do wypalenia.
+  pol: Upewnij się, że wybrano dokładnie jedną ścieżkę napisów do wypalenia
   ukr: Будь ласка, переконайтеся, що метод пошуку встановлений на exact
   kor: 검색 방법이 정확한 것으로 설정되어 있는지 확인하세요.
   ron: Vă rugăm să vă asigurați că metoda de căutare este setată la exact
@@ -10573,7 +10573,7 @@ Custom Bitrate:
   rus: Пользовательский битрейт
   por: Taxa de bits personalizada
   swe: Anpassad bitrate
-  pol: Niestandardowa szybkość transmisji
+  pol: Własna
   chs: 自定义比特率
   ukr: Користувацький бітрейт
   kor: 사용자 지정 비트레이트
@@ -10813,7 +10813,7 @@ Add Audio Track:
   rus: Добавить аудиодорожку
   por: Adicionar faixa de áudio
   swe: Lägg till ljudspår
-  pol: Dodaj ścieżkę dźwiękową
+  pol: Dodaj ścieżkę audio
   chs: 添加音轨
   ukr: Додати аудіодоріжку
   kor: 오디오 트랙 추가
