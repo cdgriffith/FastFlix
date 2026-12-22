@@ -5004,7 +5004,7 @@ Spatial AQ:
   rus: Пространственный AQ
   por: AQ Espacial
   swe: Rumsligt AQ
-  pol: AQ przestrzenne
+  pol: Przestrzenne AQ
   ukr: Просторова добротність
   kor: 공간 AQ
   ron: AQ spațial
@@ -7059,7 +7059,7 @@ Are you sure you want to discard it?:
   rus: Вы уверены, что хотите отказаться от него?
   por: Tem certeza de que deseja descartá-lo?
   swe: Är du säker på att du vill kasta den?
-  pol: Czy na pewno chcesz go wyrzucić?
+  pol: Czy na pewno chcesz ją przerwać i wczytać nowy folder?
   ukr: Ви впевнені, що хочете його викинути?
   kor: 정말 삭제하시겠습니까?
   ron: Sunteți sigur că vreți să-l aruncați?
@@ -7449,7 +7449,7 @@ Drag and Drop to reorder - All items need to be same dimensions:
   rus: Перетаскивание для изменения порядка - все элементы должны иметь одинаковые размеры
   por: Arraste e solte para reordenar - Todos os itens precisam ter as mesmas dimensões
   swe: Dra och släpp för att beställa om - Alla artiklar måste ha samma mått.
-  pol: Przeciągnij i upuść, aby zmienić kolejność - Wszystkie elementy muszą mieć te same wymiary
+  pol: Przeciągnij i upuść, aby zmienić kolejność – wszystkie pliki muszą mieć tę samą rozdzielczość.
   ukr: Перетягніть, щоб змінити порядок - всі елементи повинні мати однакові розміри
   kor: 드래그 앤 드롭으로 재주문 - 모든 항목의 크기가 동일해야 합니다.
   ron: Trageți și plasați pentru a reordona - Toate articolele trebuie să aibă aceleași dimensiuni
@@ -7464,7 +7464,7 @@ Drag and Drop to reorder, or drop a folder to load files - All items need to be 
   rus: Перетаскивание для изменения порядка или перетащите папку для загрузки файлов - все элементы должны иметь одинаковые размеры
   por: Arraste e solte para reordenar, ou solte uma pasta para carregar arquivos - Todos os itens precisam ter as mesmas dimensões
   swe: Dra och släpp för att ändra ordning, eller släpp en mapp för att ladda filer - Alla objekt måste ha samma dimensioner
-  pol: Przeciągnij i upuść, aby zmienić kolejność, lub upuść folder aby załadować pliki - Wszystkie elementy muszą mieć te same wymiary
+  pol: Przeciągnij i upuść, aby zmienić kolejność, lub upuść folder, aby wczytać pliki. Wszystkie pliki muszą mieć tę samą rozdzielczość.
   ukr: Перетягніть, щоб змінити порядок, або перетягніть папку для завантаження файлів - всі елементи повинні мати однакові розміри
   kor: 드래그 앤 드롭으로 재정렬하거나 폴더를 드롭하여 파일 로드 - 모든 항목의 크기가 동일해야 합니다
   ron: Trageți și plasați pentru a reordona, sau plasați un folder pentru a încărca fișierele - Toate articolele trebuie să aibă aceleași dimensiuni
@@ -15386,7 +15386,7 @@ Temporal AQ:
   rus: Темпоральный AQ
   por: QA temporal
   swe: Temporär AQ
-  pol: AQ czasowe
+  pol: Czasowe AQ
   chs: 时间性 AQ
   ukr: Темпоральна амплітуда
   kor: 시간적 AQ
@@ -15401,7 +15401,7 @@ Enable temporal adaptive quantization for better quality in scenes with motion:
   rus: Включение временного адаптивного квантования для повышения качества в сценах с движением
   por: Ativar a quantização adaptativa temporal para uma melhor qualidade em cenas com movimento
   swe: Aktivera temporal adaptiv kvantisering för bättre kvalitet i scener med rörelse
-  pol: Włącz czasową adaptacyjną kwantyzację dla lepszej jakości w scenach z ruchem
+  pol: Włącz czasową adaptacyjną kwantyzację (AQ), aby poprawić jakość obrazu w scenach z ruchem.
   chs: 启用时间自适应量化，提高运动场景的质量
   ukr: Увімкніть часове адаптивне квантування для кращої якості у сценах з рухом
   kor: 움직임이 있는 장면의 화질 개선을 위한 시간적 적응형 양자화 활성화
@@ -15431,7 +15431,7 @@ When Spatial AQ is enabled, sets AQ strength (1 = low, 15 = aggressive, default 
   rus: Если включена функция Spatial AQ, задает силу AQ (1 = низкая, 15 = агрессивная, по умолчанию 8).
   por: Quando o AQ espacial está ativado, define a intensidade do AQ (1 = baixa, 15 = agressiva, predefinição 8)
   swe: När Spatial AQ är aktiverat, ställer in AQ-styrkan (1 = låg, 15 = aggressiv, standard 8)
-  pol: Gdy funkcja AQ przestrzennego jest włączona, ustawia siłę AQ (1 = niska, 15 = agresywna, domyślnie 8).
+  pol: Gdy funkcja przestrzennego AQ jest włączona, ustawia poziom AQ (1 = niski, 15 = wysoki, domyślnie 8).
   chs: 启用空间 AQ 时，设置 AQ 强度（1 = 低，15 = 高，默认为 8）。
   ukr: Якщо увімкнено Spatial AQ, встановлює силу AQ (1 = низька, 15 = агресивна, за замовчуванням 8)
   kor: 공간 AQ가 활성화된 경우, AQ 강도를 설정합니다(1 = 낮음, 15 = 공격적, 기본값 8).
@@ -16601,7 +16601,7 @@ Range:
   rus: Диапазон
   por: Gama
   swe: Räckvidd
-  pol: Zasięg
+  pol: Zakres
   chs: 范围
   ukr: Діапазон
   kor: 범위
@@ -16646,7 +16646,7 @@ Primaries:
   rus: Праймериз
   por: Primárias
   swe: Primärval
-  pol: Premie
+  pol: Barwy podstawowe
   chs: 初选
   ukr: Праймеріз
   kor: 프라이머리
