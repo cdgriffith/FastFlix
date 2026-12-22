@@ -714,7 +714,7 @@ Cannot remove afterwards!:
   rus: Невозможно потом удалить!
   por: Não é possível remover depois!
   swe: Kan inte tas bort efteråt!
-  pol: Nie można go potem usunąć!
+  pol: Po wypaleniu napisów nie będzie można ich usunąć!
   ukr: Неможливо видалити після цього!
   kor: 이후에는 제거할 수 없습니다!
   ron: Nu se poate îndepărta după aceea!
@@ -3744,7 +3744,7 @@ Overlay this subtitle track onto the video during conversion.:
   rus: Наложить эту дорожку субтитров на видео во время конвертирования.
   por: Sobrepor esta faixa de legenda ao vídeo durante a conversão.
   swe: Lägg över detta undertextspår på videon under konverteringen.
-  pol: Nałożenie tej ścieżki napisów na wideo podczas konwersji.
+  pol: Wypalenie tej ścieżki napisów na obrazie wideo podczas konwersji.
   ukr: Накладіть цю доріжку субтитрів на відео під час конвертації.
   kor: 변환하는 동안 이 자막 트랙을 동영상에 오버레이합니다.
   ron: Suprapuneți această piesă de subtitrare pe materialul video în timpul conversiei.
@@ -3819,7 +3819,7 @@ Pause / Resume the current command:
   rus: Приостановить / возобновить выполнение текущей команды
   por: Pausar / Retomar o comando atual
   swe: Pausa / återuppta det aktuella kommandot
-  pol: Wstrzymanie / Wznowienie bieżącego polecenia
+  pol: Wstrzymaj / Wznów bieżące polecenie
   ukr: Призупинити / відновити поточну команду
   kor: 현재 명령 일시 중지/재시작
   ron: Pauză / reluarea comenzii curente
@@ -3894,7 +3894,7 @@ Please make sure seek method is set to exact:
   rus: Пожалуйста, убедитесь, что метод поиска установлен на точный
   por: Por favor, certifique-se de que o método de busca está definido como exato
   swe: Kontrollera att sökmetoden är inställd på exakt
-  pol: Proszę upewnić się, że metoda wyszukiwania jest ustawiona na dokładną
+  pol: Upewnij się, że wybrano dokładnie jedną ścieżkę napisów do wypalenia.
   ukr: Будь ласка, переконайтеся, що метод пошуку встановлений на exact
   kor: 검색 방법이 정확한 것으로 설정되어 있는지 확인하세요.
   ron: Vă rugăm să vă asigurați că metoda de căutare este setată la exact
@@ -4359,7 +4359,7 @@ Remove completed tasks:
   rus: Удалить выполненные задания
   por: Remover tarefas concluídas
   swe: Ta bort avslutade uppgifter
-  pol: Usuń zakończone zlecenia
+  pol: Usuń ukończone zlecenia
   ukr: Видалити виконані завдання
   kor: 완료된 작업 제거
   ron: Îndepărtați sarcinile finalizate
@@ -5334,7 +5334,7 @@ This will just copy the video track as is.:
   rus: Это просто скопирует видеодорожку как есть.
   por: Isso apenas copiará a faixa de vídeo como está.
   swe: Detta kopierar bara videospåret som det är.
-  pol: Spowoduje to skopiowanie ścieżki wideo w niezmienionej postaci.
+  pol: Spowoduje to skopiowanie ścieżki wideo bez wprowadzania zmian.
   ukr: Це просто скопіює відеодоріжку як є.
   kor: 이렇게 하면 비디오 트랙이 그대로 복사됩니다.
   ron: Aceasta va copia doar pista video așa cum este.
@@ -5859,7 +5859,7 @@ Wait for the current command to finish, and stop the next command from processin
   rus: Дождитесь завершения выполнения текущей команды и остановите обработку следующей команды
   por: Aguardar o término do comando atual e interromper o próximo comando
   swe: Vänta på att det aktuella kommandot avslutas och stoppa behandlingen av nästa kommando.
-  pol: Poczekaj na zakończenie bieżącego polecenia i zatrzymaj przetwarzanie następnego polecenia.
+  pol: Poczekaj na zakończenie bieżącego polecenia i wstrzymaj wykonywanie następnego polecenia.
   ukr: Дочекайтеся завершення поточної команди і зупиніть обробку наступної команди
   kor: 현재 명령이 완료될 때까지 기다렸다가 다음 명령의 처리를 중지합니다.
   ron: Așteaptă finalizarea comenzii curente și oprește procesarea următoarei comenzi
@@ -10813,7 +10813,7 @@ Add Audio Track:
   rus: Добавить аудиодорожку
   por: Adicionar faixa de áudio
   swe: Lägg till ljudspår
-  pol: Dodaj ścieżkę audio
+  pol: Dodaj ścieżkę dźwiękową
   chs: 添加音轨
   ukr: Додати аудіодоріжку
   kor: 오디오 트랙 추가
@@ -10828,7 +10828,7 @@ Add Text Based Subtitle Track:
   rus: Добавление дорожки субтитров на основе текста
   por: Adicionar faixa de legendas com base em texto
   swe: Lägg till textbaserat undertextspår
-  pol: Dodaj tekstową ścieżkę napisów
+  pol: Dodaj ścieżkę napisów
   chs: 添加基于文本的字幕轨道
   ukr: Додавання текстової доріжки субтитрів
   kor: 텍스트 기반 자막 트랙 추가
@@ -10858,7 +10858,7 @@ This will run the audio normalization process on all streams of:
   rus: Это запустит процесс нормализации звука для всех потоков
   por: Isso executará o processo de normalização de áudio em todos os fluxos de
   swe: Detta kommer att köra ljudnormaliseringsprocessen på alla strömmar av
-  pol: Spowoduje to uruchomienie procesu normalizacji dźwięku na wszystkich strumieniach
+  pol: Spowoduje to normalizację dźwięku we wszystkich strumieniach pliku
   chs: 这将在所有音频流上运行音频规范化程序。
   ukr: Це запустить процес нормалізації звуку на всіх потоках
   kor: 이렇게 하면 다음의 모든 스트림에서 오디오 정규화 프로세스가 실행됩니다.
@@ -10873,7 +10873,7 @@ This will run the audio normalization process on all streams of:
   rus: и создайте выходной файл с аудиоформатом
   por: e criar um ficheiro de saída com o formato de áudio
   swe: och skapa en utdatafil med ljudformat
-  pol: i utworzyć plik wyjściowy w formacie audio
+  pol: 'i utworzenie pliku wyjściowego z zachowaniem formatu audio pliku źródłowego '
   chs: 并创建音频格式的输出文件
   ukr: і створіть вихідний файл у форматі аудіо
   kor: 를 클릭하고 오디오 형식의 출력 파일을 생성합니다.
@@ -11053,7 +11053,7 @@ Select Subtitle Track:
   rus: Выберите дорожку субтитров
   por: Selecionar a faixa de legendas
   swe: Välj undertextspår
-  pol: Wybór ścieżki napisów
+  pol: Wybierz ścieżkę napisów
   chs: 选择字幕轨道
   ukr: Виберіть доріжку субтитрів
   kor: 자막 트랙 선택
@@ -11203,7 +11203,7 @@ Error checking subtitle format for track:
   rus: 'Примечание: время начала и окончания будет игнорироваться'
   por: 'Nota: as horas de início e de fim serão ignoradas'
   swe: 'Obs: start- och sluttid kommer att ignoreras'
-  pol: 'Uwaga: czas rozpoczęcia i zakończenia będzie ignorowany.'
+  pol: 'Uwaga: znaczniki czasu rozpoczęcia i zakończenia zostaną zignorowane.'
   chs: 注意：开始和结束时间将被忽略
   ukr: 'Примітка: час початку та закінчення ігнорується'
   kor: '참고: 시작 및 종료 시간은 무시됩니다.'
@@ -14227,7 +14227,7 @@ There is an existing burn-in track, only one can be enabled at a time:
   rus: Имеется существующая дорожка прожига, одновременно может быть включена только одна.
   por: Existe uma pista de burn-in, mas só pode ser activada uma de cada vez
   swe: Det finns ett befintligt inbränningsspår, men endast ett kan aktiveras åt gången
-  pol: Istnieje ścieżka wypalania, tylko jedna może być włączona w danym momencie.
+  pol: Wypalanie napisów jest już włączone dla innej ścieżki. Jednocześnie można wypalać tylko jedną ścieżkę napisów.
   chs: 现有一条预烧轨道，每次只能启用一条
   ukr: Існує існуюча доріжка вигоряння, одночасно може бути ввімкнена лише одна
   kor: 기존 번인 트랙이 있으며, 한 번에 하나만 활성화할 수 있습니다.
@@ -15221,7 +15221,7 @@ Keep source format:
   rus: Сохраните формат источника
   por: Manter o formato de origem
   swe: Behåll källans format
-  pol: Zachowaj format źródła
+  pol: Zachowaj format źródłowy
   chs: 保留源格式
   ukr: Зберігати вихідний формат
   kor: 소스 형식 유지
@@ -15236,7 +15236,7 @@ No crop, scale, nor any other filters will be applied.:
   rus: Никакие обрезки, масштабирование или другие фильтры применяться не будут.
   por: Não serão aplicados filtros de corte, escala ou outros.
   swe: Inga beskärnings-, skalnings- eller andra filter kommer att tillämpas.
-  pol: Nie zostaną zastosowane żadne filtry przycinania, skalowania ani inne.
+  pol: Nie zostaną zastosowane żadne filtry przycinania, skalowania ani inne efekty.
   chs: 不会应用裁剪、缩放或任何其他滤镜。
   ukr: Обрізання, масштабування та інші фільтри не застосовуються.
   kor: 자르기, 스케일 또는 기타 필터가 적용되지 않습니다.
@@ -15251,7 +15251,7 @@ Rotation and flip will be set as display metadata for supported containers (MP4,
   rus: Вращение и переворот будут заданы в качестве метаданных для отображения в поддерживаемых контейнерах (MP4, MOV, MKV).
   por: A rotação e a inversão serão definidas como metadados de visualização para os contentores suportados (MP4, MOV, MKV).
   swe: Rotation och flip kommer att ställas in som visningsmetadata för containrar som stöds (MP4, MOV, MKV).
-  pol: Obracanie i przerzucanie zostanie ustawione jako metadane wyświetlania dla obsługiwanych kontenerów (MP4, MOV, MKV).
+  pol: Obrót i odbicie obrazu zostaną zapisane jako metadane wyświetlania w obsługiwanych kontenerach (MP4, MOV, MKV).
   chs: 旋转和翻转将被设置为受支持容器（MP4、MOV、MKV）的显示元数据。
   ukr: Обертання та перевертання буде встановлено як метадані відображення для підтримуваних контейнерів (MP4, MOV, MKV).
   kor: 회전 및 뒤집기는 지원되는 컨테이너(MP4, MOV, MKV)의 표시 메타데이터로 설정됩니다.
