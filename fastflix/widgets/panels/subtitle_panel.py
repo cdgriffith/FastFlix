@@ -17,6 +17,7 @@ from fastflix.shared import error_message, no_border, clear_list, shrink_text_to
 from fastflix.ui_scale import scaler
 from fastflix.ui_styles import get_onyx_disposition_style
 from fastflix.widgets.background_tasks import ExtractSubtitleSRT
+from fastflix.widgets.elided_label import ElidedLabel
 from fastflix.widgets.panels.abstract_list import FlixList
 from fastflix.widgets.toggle_switch import ToggleSwitch
 from fastflix.widgets.windows.disposition import Disposition
@@ -482,7 +483,7 @@ class ExternalSubtitle(QtWidgets.QTabWidget):
 
         self.widgets = Box(
             track_number=QtWidgets.QLabel("[EXT]" if enabled else "❌"),
-            title=QtWidgets.QLabel(f"  [EXT] {filename}"),
+            title=ElidedLabel(f"  [EXT] {filename}"),
             up_button=QtWidgets.QPushButton(
                 QtGui.QIcon(get_icon("up-arrow", self.parent.app.fastflix.config.theme)), ""
             ),

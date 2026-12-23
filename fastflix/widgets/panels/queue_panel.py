@@ -19,6 +19,7 @@ from fastflix.ff_queue import get_queue, save_queue, save_queue_async
 from fastflix.resources import get_icon, get_bool_env
 from fastflix.shared import no_border, open_folder, yes_no_message, message, error_message, shrink_text_to_fit
 from fastflix.ui_scale import scaler
+from fastflix.widgets.elided_label import ElidedLabel
 from fastflix.widgets.panels.abstract_list import FlixList
 from fastflix.exceptions import FastFlixInternalException
 from fastflix.windows_tools import allow_sleep_mode, prevent_sleep_mode
@@ -42,49 +43,6 @@ done_actions = {
         "hibernate": "shutdown /h",
     },
 }
-
-
-class ElidedLabel(QtWidgets.QLabel):
-    """A QLabel that elides text with an ellipsis when it doesn't fit.
-
-    The label always reports a small minimum width and ignores the text width in its size policy, so the full
-    text never forces its row wider; the displayed text is re-elided on every resize.
-    """
-
-    MIN_WIDTH = 24
-
-    def __init__(self, text="", parent=None):
-        super().__init__(text, parent)
-        self._full_text = text
-        self.setSizePolicy(QtWidgets.QSizePolicy.Ignored, QtWidgets.QSizePolicy.Preferred)
-
-    def setText(self, text):
-        self._full_text = text
-        self.setToolTip(text)
-        self._apply_elision()
-        self.updateGeometry()
-
-    def fullText(self):
-        return self._full_text
-
-    def minimumSizeHint(self):
-        hint = super().minimumSizeHint()
-        return QtCore.QSize(self.MIN_WIDTH, hint.height())
-
-    def sizeHint(self):
-        metrics = QtGui.QFontMetrics(self.font())
-        return QtCore.QSize(metrics.horizontalAdvance(self._full_text), super().sizeHint().height())
-
-    def elided_text(self, width=None):
-        metrics = QtGui.QFontMetrics(self.font())
-        return metrics.elidedText(self._full_text, QtCore.Qt.ElideRight, self.width() if width is None else width)
-
-    def _apply_elision(self):
-        super().setText(self.elided_text())
-
-    def resizeEvent(self, event):
-        self._apply_elision()
-        super().resizeEvent(event)
 
 
 class EncodeItem(QtWidgets.QTabWidget):
