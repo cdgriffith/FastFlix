@@ -23,7 +23,7 @@ from fastflix.models.encode import (
     setting_types,
 )
 from fastflix.models.profiles import Profile, AudioMatch, MatchItem, MatchType
-from fastflix.component_folders import component_search_folders, set_components_dir
+from fastflix.component_folders import component_search_folders, get_portable_components_dir, set_components_dir
 from fastflix.version import __version__
 from fastflix.rigaya_helpers import get_all_encoder_formats_and_devices
 
@@ -109,7 +109,7 @@ def resolve_tool_file(path: Path | None, name: str) -> Path | None:
 
 
 def find_component_file(folder_name: str, *names: str) -> Path | None:
-    """Look for a downloaded tool in the components folder, then the default AppData folder."""
+    """Look for a downloaded tool in the components folder, then the default folders."""
     wanted = {f"{n.lower()}{ext}" for n in names for ext in ("", ".exe")}
     for folder in component_search_folders(folder_name):
         if folder.is_dir():
@@ -513,6 +513,7 @@ class Config(BaseModel):
         # "PermissionError: [Errno 13]". Use the binary inside the folder, or search for it again.
         self.ffmpeg = resolve_tool_file(self.ffmpeg, "ffmpeg")
         self.ffprobe = resolve_tool_file(self.ffprobe, "ffprobe")
+        self.prefer_portable_components()
         if not self.ffmpeg or not self.ffmpeg.exists():
             self.ffmpeg = find_ffmpeg_file("ffmpeg", raise_on_missing=True)
         if not self.ffprobe or not self.ffprobe.exists():
@@ -571,6 +572,23 @@ class Config(BaseModel):
         #     self.qsvencc_encoders = []
 
         # self.check_hw_encoders()
+
+    def prefer_portable_components(self):
+        """#794: a portable config can still name components that an older version downloaded to AppData. Updates are
+        now saved in the portable folder, so use the copy there once it exists. Other paths are left alone."""
+        if get_portable_components_dir() is None:
+            return
+        for key, folder_name, name in (
+            ("ffmpeg", "FFmpeg", "ffmpeg"),
+            ("ffprobe", "FFmpeg", "ffprobe"),
+            ("nvencc", "NVEnc", "NVEncC64"),
+            ("vceencc", "VCEEnc", "VCEEncC64"),
+            ("qsvencc", "QSVEnc", "QSVEncC64"),
+        ):
+            path = getattr(self, key)
+            preferred, *others = component_search_folders(folder_name)
+            if path and preferred.is_dir() and any(Path(path).is_relative_to(folder) for folder in others):
+                setattr(self, key, resolve_tool_file(preferred, name) or path)
 
     def check_hw_encoders(self):
         if self.nvencc:

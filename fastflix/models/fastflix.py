@@ -5,11 +5,12 @@ from typing import Any
 from platformdirs import user_data_dir
 from pydantic import BaseModel, Field
 
+from fastflix.component_folders import set_portable_components_dir
 from fastflix.models.config import Config
 from fastflix.models.video import Video
 
-# Portable installs keep the queue, history and logs next to the portable fastflix.yaml instead of in the shared
-# per-user data folder, so they don't share state with an installed FastFlix (#764)
+# Portable installs keep the queue, history, logs and downloaded components next to the portable fastflix.yaml instead
+# of in the shared per-user data folder, so they don't share state with an installed FastFlix (#764, #794)
 PORTABLE_DATA_DIR = "fastflix_data"
 
 
@@ -42,6 +43,7 @@ class FastFlix(BaseModel):
         self.data_path = portable_data_path()
         self.log_path = self.data_path / "logs"
         self.queue_path = self.data_path / "queue.yaml"
+        set_portable_components_dir(self.data_path / "components")
 
     # Conversion
     currently_encoding: bool = False

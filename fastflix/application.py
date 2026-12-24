@@ -235,6 +235,7 @@ def _handle_ffmpeg_version_warning_windows(app: FastFlixApp, container: Containe
                 signal_task=True,
                 can_cancel=True,
             )
+            app.fastflix.config.prefer_portable_components()
             _refresh_ffmpeg_info(app)
         except Exception:
             logger.exception("Failed to download FFmpeg")
@@ -277,9 +278,10 @@ def app_setup(
     app.fastflix.status_queue = status_queue
     app.fastflix.worker_queue = worker_queue
 
-    app.fastflix.config = Config()
     if portable_mode:
+        # Before Config(), which already searches the component folders for its defaults
         app.fastflix.use_portable_paths()
+    app.fastflix.config = Config()
     init_fastflix_directories(app)
     init_logging(app)
     logger.debug(f"GUI logging initialized, saving to {app.fastflix.log_path}")
