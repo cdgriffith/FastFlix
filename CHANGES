@@ -5,6 +5,7 @@
 * Adding a `maintainer-check` Claude Code skill for triaging new PRs, issues, discussions and comments, security reviewing outside PRs before their CI runs, and planning releases
 * Changing PyPI releases to use Trusted Publishing instead of a stored PyPI password
 * Changing GitHub Actions workflows to pin every action to a commit SHA, use read-only tokens, not persist checkout credentials, and skip caching for release builds
+* Fixing #794 portable FastFlix downloading FFmpeg, hdr10plus_tool, NVEncC, QSVEncC, VCEEncC and 7-Zip to AppData; with a fastflix.yaml next to the executable they are now kept in fastflix_data/components, and components already in AppData are still found (thanks to Ew687)
 * Removing insecure workflow commands (`ACTIONS_ALLOW_UNSECURE_COMMANDS` / `::set-env`) from the build workflow
 
 ## Version 6.3.3

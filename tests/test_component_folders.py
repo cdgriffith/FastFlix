@@ -8,8 +8,10 @@ from fastflix.models import config as cfg
 @pytest.fixture(autouse=True)
 def reset_components_dir():
     cf.set_components_dir(None)
+    cf.set_portable_components_dir(None)
     yield
     cf.set_components_dir(None)
+    cf.set_portable_components_dir(None)
 
 
 def test_default_is_appdata():
@@ -47,3 +49,21 @@ def test_download_target_follows_setting(tmp_path):
 
     cf.set_components_dir(tmp_path)
     assert pd.component_folder("FFmpeg") == tmp_path / "FFmpeg"
+
+
+def test_portable_default_with_appdata_fallback(tmp_path):
+    """#794: portable downloads stay local, components an older version put in AppData are still found."""
+    cf.set_portable_components_dir(tmp_path)
+    assert cf.component_folder("FFmpeg") == tmp_path / "FFmpeg"
+    assert cf.component_search_folders("FFmpeg") == [tmp_path / "FFmpeg", cf.appdata_component_folder("FFmpeg")]
+
+
+def test_custom_dir_wins_over_portable_default(tmp_path):
+    cf.set_portable_components_dir(tmp_path / "portable")
+    cf.set_components_dir(tmp_path / "custom")
+    assert cf.component_folder("FFmpeg") == tmp_path / "custom" / "FFmpeg"
+    assert cf.component_search_folders("FFmpeg") == [
+        tmp_path / "custom" / "FFmpeg",
+        tmp_path / "portable" / "FFmpeg",
+        cf.appdata_component_folder("FFmpeg"),
+    ]

@@ -8,7 +8,11 @@ from iso639 import iter_langs
 from iso639.exceptions import InvalidLanguageValue
 from PySide6 import QtCore, QtGui, QtWidgets
 
-from fastflix.component_folders import default_component_folder, set_components_dir
+from fastflix.component_folders import (
+    default_component_folder,
+    get_portable_components_dir,
+    set_components_dir,
+)
 from fastflix.exceptions import FastFlixInternalException
 from fastflix.language import t, Language
 from fastflix.models.fastflix_app import FastFlixApp
@@ -120,11 +124,12 @@ class Settings(QtWidgets.QWidget):
         components_dir_label = QtWidgets.QLabel(t("Components Directory"))
         self.components_dir = QtWidgets.QLineEdit()
         self.components_dir.setPlaceholderText(str(default_component_folder("FFmpeg").parent))
-        self.components_dir.setToolTip(
-            t("Downloaded components (FFmpeg, NVEnc, QSVEnc, VCEEnc, etc.) are saved to and searched for here first.")
-            + " "
-            + t("Leave empty to use the default AppData locations.")
+        tooltip = t(
+            "Downloaded components (FFmpeg, NVEnc, QSVEnc, VCEEnc, etc.) are saved to and searched for here first."
         )
+        if get_portable_components_dir() is None:
+            tooltip += " " + t("Leave empty to use the default AppData locations.")
+        self.components_dir.setToolTip(tooltip)
         if self.app.fastflix.config.components_dir:
             self.components_dir.setText(str(self.app.fastflix.config.components_dir))
         components_dir_button = QtWidgets.QPushButton(icon=self.style().standardIcon(QtWidgets.QStyle.SP_DirIcon))
