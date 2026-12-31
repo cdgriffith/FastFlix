@@ -55,6 +55,102 @@ def test_notifier_does_not_process_events_off_thread():
     assert "processEvents" not in inspect.getsource(Notifier.run)
 
 
+@pytest.fixture
+def command_panel(qapp, monkeypatch):
+    from fastflix.widgets.panels import status_panel
+
+    parent = QtWidgets.QWidget()
+    parent.main = mock.MagicMock()
+    clock = mock.Mock()
+    monkeypatch.setattr(status_panel, "time", clock)
+    clock.awake.return_value = None
+    monkeypatch.setattr(status_panel, "windows_awake_time", clock.awake)
+    monkeypatch.setattr(status_panel, "ElapsedTimeTicker", mock.Mock())
+    monkeypatch.setattr(status_panel, "LogUpdater", mock.Mock())
+    panel = status_panel.StatusPanel(parent, mock.MagicMock())
+    panel.get_movie_length = lambda: 120
+    # Keep the parent widget alive for the duration of the test.
+    yield panel, clock
+
+
+def test_command_timer_excludes_pauses_and_resets_for_next_command(command_panel):
+    panel, clock = command_panel
+    timer = panel.inner_widget.timer_signal
+
+    clock.monotonic.return_value = 0
+    timer.emit("START")
+    clock.monotonic.return_value = 10
+    timer.emit("PAUSE")
+    clock.monotonic.return_value = 50
+    panel.tick_signal.emit()
+    panel.speed.emit("00:00:20.00|0.4")
+    assert panel.time_elapsed_label.text().endswith("0:00:10")
+    assert panel.eta_label.text().endswith("0:00:50")
+
+    timer.emit("RESUME")
+    clock.monotonic.return_value = 60
+    panel.tick_signal.emit()
+    panel.speed.emit("00:00:40.00|0.667")
+    assert panel.time_elapsed_label.text().endswith("0:00:20")
+    assert panel.eta_label.text().endswith("0:00:40")
+
+    timer.emit("PAUSE")
+    clock.monotonic.return_value = 80
+    timer.emit("RESUME")
+    clock.monotonic.return_value = 90
+    panel.tick_signal.emit()
+    assert panel.time_elapsed_label.text().endswith("0:00:30")
+
+    timer.emit("PAUSE")
+    timer.emit("STOP")
+    # The worker can stop the timer before the reader delivers its last progress report.
+    clock.monotonic.return_value = 95
+    timer.emit("RESUME")
+    panel.speed.emit("00:01:00.00|0.667")
+    assert panel.eta_label.text().endswith("0:00:30")
+
+    timer.emit("START")
+    clock.monotonic.return_value = 105
+    panel.tick_signal.emit()
+    panel.speed.emit("00:00:20.00|4")
+    assert panel.time_elapsed_label.text().endswith("0:00:10")
+    assert panel.eta_label.text().endswith("0:00:25")
+
+
+def test_sleep_and_manual_pause_overlap(command_panel):
+    panel, clock = command_panel
+    timer = panel.inner_widget.timer_signal
+    clock.monotonic.return_value = 10
+    clock.awake.return_value = 400
+    timer.emit("START")
+
+    # The first progress line after sleep can precede the next timer tick.
+    clock.monotonic.return_value = 3625
+    clock.awake.return_value = 415
+    panel.speed.emit("00:00:30.00|0.008")
+    assert panel.eta_label.text().endswith("0:00:45")
+    timer.emit("PAUSE")
+    assert panel.time_elapsed_label.text().endswith("0:00:15")
+
+    # Five seconds paused while awake and an hour asleep count as one pause.
+    clock.monotonic.return_value = 7230
+    clock.awake.return_value = 420
+    timer.emit("RESUME")
+    assert panel.time_elapsed_label.text().endswith("0:00:15")
+    clock.monotonic.return_value = 7235
+    clock.awake.return_value = 425
+    timer.emit("STOP")
+    panel.speed.emit("00:00:40.00|0")
+    assert panel.time_elapsed_label.text().endswith("0:00:20")
+    assert panel.eta_label.text().endswith("0:00:40")
+
+    timer.emit("START")
+    clock.monotonic.return_value = 7245
+    clock.awake.return_value = 435.01
+    panel.speed.emit("00:00:20.00|4")
+    assert panel.eta_label.text().endswith("0:00:25")
+
+
 def test_run_preview_command_no_shell_with_timeout():
     from fastflix.widgets.windows import crop_window
 

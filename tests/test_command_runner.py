@@ -82,6 +82,21 @@ def test_pause_resume_act_on_whole_tree():
     assert "suspend" in child.calls and "suspend" in parent.calls
     runner.resume()
     assert "resume" in child.calls and "resume" in parent.calls
+    assert runner.log_queue.get_nowait() == "PAUSE_TIMER"
+    assert runner.log_queue.get_nowait() == "RESUME_TIMER"
+    assert runner.log_queue.empty()
+
+
+def test_failed_pause_keeps_timer_running(monkeypatch):
+    runner = BackgroundRunner(log_queue=queue.Queue())
+    runner.process = FakeProc()
+
+    def denied():
+        raise PermissionError
+
+    monkeypatch.setattr(runner.process, "suspend", denied)
+    runner.pause()
+    assert runner.log_queue.empty()
 
 
 def test_reader_survives_clean_race(tmp_path):

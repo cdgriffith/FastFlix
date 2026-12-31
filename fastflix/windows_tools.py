@@ -11,6 +11,17 @@ CONTINUOUS = 0x80000000
 SYSTEM_REQUIRED = 0x00000001
 
 
+def windows_awake_time() -> float | None:
+    """Return seconds since boot excluding sleep and hibernation, if available."""
+    if reusables.win_based:
+        import ctypes
+
+        ticks = ctypes.c_ulonglong()
+        if ctypes.windll.kernel32.QueryUnbiasedInterruptTime(ctypes.byref(ticks)):
+            return ticks.value / 10_000_000
+    return None
+
+
 def prevent_sleep_mode():
     """https://msdn.microsoft.com/en-us/library/windows/desktop/aa373208(v=vs.85).aspx"""
     if reusables.win_based:
