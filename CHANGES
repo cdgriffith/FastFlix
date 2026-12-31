@@ -2,6 +2,7 @@
 
 ## Version 6.3.4
 
+* Excluding encode pauses and Windows sleep from elapsed time and FFmpeg time left estimates (#632)
 * Adding a `maintainer-check` Claude Code skill for triaging new PRs, issues, discussions and comments, security reviewing outside PRs before their CI runs, and planning releases
 * Changing PyPI releases to use Trusted Publishing instead of a stored PyPI password
 * Changing GitHub Actions workflows to pin every action to a commit SHA, use read-only tokens, not persist checkout credentials, and skip caching for release builds

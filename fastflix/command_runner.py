@@ -262,6 +262,9 @@ class BackgroundRunner:
                 proc.suspend()
             except Exception as err:
                 logger.warning(f"Couldn't suspend process: {err}")
+            else:
+                if proc is self.process:
+                    self._safe_log_put("PAUSE_TIMER")
 
     def resume(self):
         if not self.process:
@@ -271,3 +274,6 @@ class BackgroundRunner:
                 proc.resume()
             except Exception as err:
                 logger.warning(f"Couldn't resume process: {err}")
+            else:
+                if proc is self.process:
+                    self._safe_log_put("RESUME_TIMER")

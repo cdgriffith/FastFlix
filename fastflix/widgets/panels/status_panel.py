@@ -1,6 +1,5 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-import datetime
 import logging
 import time
 from datetime import timedelta
@@ -17,6 +16,7 @@ from fastflix.models.encode import GifskiSettings
 from fastflix.models.video import Video
 from fastflix.shared import time_to_number, timedelta_to_str
 from fastflix.widgets.toggle_switch import ToggleSwitch
+from fastflix.windows_tools import windows_awake_time
 
 logger = logging.getLogger("fastflix")
 
@@ -34,6 +34,11 @@ class StatusPanel(QtWidgets.QWidget):
         self.main = parent.main
         self.current_video: Optional[Video] = None
         self.started_at = None
+        self.started_awake = None
+        self.sleep_seconds = 0.0
+        self.paused_at = None
+        self.paused_seconds = 0.0
+        self.final_elapsed = 0.0
 
         self.ticker_thread = ElapsedTimeTicker(self, self.tick_signal)
         self.ticker_thread.start()
@@ -69,7 +74,6 @@ class StatusPanel(QtWidgets.QWidget):
         self.speed.connect(self.update_speed)
         self.bitrate.connect(self.update_bitrate)
         self.nvencc_signal.connect(self.update_nvencc)
-        self.main.status_update_signal.connect(self.on_status_update)
         self.tick_signal.connect(self.update_time_elapsed)
 
     def cleanup(self):
@@ -98,6 +102,11 @@ class StatusPanel(QtWidgets.QWidget):
                 return
             time_passed = time_to_number(time_passed)
             speed = float(speed)
+            # FFmpeg's average speed includes time suspended and can even round to zero.
+            active = self.elapsed_seconds()
+            if self.paused_seconds or self.paused_at is not None or self.sleep_seconds:
+                if active > 0 and time_passed > 0:
+                    speed = time_passed / active
             if not speed:
                 return
             assert speed > 0.0001, speed
@@ -154,24 +163,51 @@ class StatusPanel(QtWidgets.QWidget):
             elif section.startswith("est out size"):
                 self.size_label.setText(f"{t('Size Estimate')}: {section.rsplit(maxsplit=1)[1]}")
 
+    def _timer_now(self):
+        now = time.monotonic()
+        # On Windows the monotonic clock includes sleep. Use the same corrected
+        # clock for both ends of a manual pause so overlapping time is only removed once.
+        if self.started_awake is not None:
+            awake = windows_awake_time()
+            if awake is not None:
+                gap = (now - self.started_at) - (awake - self.started_awake)
+                # The two clock samples have different resolutions and are not atomic.
+                if gap - self.sleep_seconds >= 1:
+                    self.sleep_seconds = gap
+        return now - self.sleep_seconds
+
+    def elapsed_seconds(self):
+        if self.started_at is None:
+            return self.final_elapsed
+        end = self.paused_at if self.paused_at is not None else self._timer_now()
+        return end - self.started_at - self.paused_seconds
+
     def update_time_elapsed(self):
-        now = datetime.datetime.now(datetime.timezone.utc)
+        elapsed = timedelta(seconds=self.elapsed_seconds())
+        self.time_elapsed_label.setText(f"{t('Time Elapsed')}: {timedelta_to_str(elapsed)}")
 
-        if not self.started_at:
-            logger.warning("Unable to update time elapsed because start time isn't set")
+    def timer_update(self, cmd):
+        if cmd == "START":
+            self.started_at = time.monotonic()
+            self.started_awake = windows_awake_time()
+            self.sleep_seconds = 0.0
+            self.paused_at = None
+            self.paused_seconds = 0.0
+            self.eta_label.setText(f"{t('Time Left')}: N/A")
+        elif self.started_at is None:
             return
+        elif cmd == "PAUSE" and self.paused_at is None:
+            self.paused_at = self._timer_now()
+        elif cmd == "RESUME" and self.paused_at is not None:
+            self.paused_seconds += self._timer_now() - self.paused_at
+            self.paused_at = None
 
-        try:
-            time_elapsed = now - self.started_at
-        except Exception:
-            logger.exception("Unable to calculate elapsed time")
-            return
-
-        self.time_elapsed_label.setText(f"{t('Time Elapsed')}: {timedelta_to_str(time_elapsed)}")
-
-    def on_status_update(self):
-        # If there was a status change, we need to restart ticker no matter what
-        self.started_at = datetime.datetime.now(datetime.timezone.utc)
+        if cmd == "STOP":
+            # The log reader can still deliver the final progress line after STOP_TIMER.
+            self.final_elapsed = self.elapsed_seconds()
+            self.started_at = None
+        self.update_time_elapsed()
+        self.ticker_thread.state_signal.emit(self.started_at is not None and self.paused_at is None)
 
     def close(self):
         self.ticker_thread.terminate()
@@ -192,7 +228,7 @@ class Logs(QtWidgets.QTextBrowser):
         self.current_video = None
         self.log_signal.connect(self.update_text)
         self.clear_window.connect(self.blank)
-        self.timer_signal.connect(self.timer_update)
+        self.timer_signal.connect(self.parent.timer_update)
 
         self.log_updater = LogUpdater(self, log_queue)
         self.log_updater.start()
@@ -236,10 +272,6 @@ class Logs(QtWidgets.QTextBrowser):
         else:
             self.parent.size_label.setVisible(True)
         self.setText("")
-        self.parent.started_at = datetime.datetime.now(datetime.timezone.utc)
-
-    def timer_update(self, cmd):
-        self.parent.ticker_thread.state_signal.emit(cmd == "START")
 
     def closeEvent(self, event):
         self.hide()
@@ -299,8 +331,8 @@ class LogUpdater(QtCore.QThread):
             if msg.startswith("CLEAR_WINDOW"):
                 self.parent.clear_window.emit(msg)
                 self.parent.timer_signal.emit("START")
-            elif msg == "STOP_TIMER":
-                self.parent.timer_signal.emit("STOP")
+            elif msg in ("STOP_TIMER", "PAUSE_TIMER", "RESUME_TIMER"):
+                self.parent.timer_signal.emit(msg.removesuffix("_TIMER"))
             elif msg == "UPDATE_QUEUE":
                 self.parent.status_panel.main.video_options.update_queue(currently_encoding=self.parent.converting)
             else:
